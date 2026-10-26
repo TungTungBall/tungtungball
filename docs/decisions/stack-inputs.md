@@ -21,7 +21,7 @@
 | 정현태 | Python, Ollama, Java, Spring Framework, C, JavaScript, TypeScript, React, Next.js, emotion.js, jotai, TanStack Query | 커뮤니티 화면 구현, 동적 스타일링, 원자적 전역변수 관리, 커뮤니티형 게임 서버 구축, 지역 정보 RAG 챗봇 개발, 알고리즘 문제 풀이 | 비동기 함수의 이해 및 활용, TanStack Query의 캐싱 활용, Spring Framework의 동적 프록시가 어려웠다. | Spring Aop           |
 | 양정우 | C, Python, Java, Spring WebMVC, Spring WebFlux, JavaScript                                                           | 알고리즘 풀이, 백엔드 개발, 비동기 백엔드 서버 개발, 프론트엔드 웹 개발 기초                                                    | Spring WebFlux를 처음 접할 때 netty의 개념을 이해하고 사용하는 것이 어려웠다.                      | kotlin + spring boot |
 | 강태은 | C, C++, C#, Java, JavaScrpt, Python, React.js, Vue.js, Express.js, FastAPI | Discord 봇 개발, 웹 음악 신청 페이지 개발 및 운영, 동계 캠프 서비스 운영 | JavaScript의 객체지향을 적용해보려고 하였으나 객체 지향의 대한 이해도가 낮아, 사용하기 어려웠다. | JS 객제 지향 프로그래밍 |
-|        |                                                                                                                      |                                                                                                                                 |                                                                                                    |                      |
+| 윤재준 | C, Python, Java, Spring, JavaScript, Lua, AWS, Vue.js | 오류 픽셀 검출 및 하이라이트 표시 플러그인, 지역별 생물 통계 조회 서비스 | AWS 배포를 진행하여 보였으나 익숙하지 않고 미숙했었기에 수고스러웠다. | 쿠버네티스 |
 
 ## 서비스 쪽 조건
 
