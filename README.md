@@ -68,15 +68,17 @@ LLM으로 맞춤 운동 커리큘럼과 운동 안내를 만들고, 카메라로
 | - | [클라이언트 미팅 1 기록](docs/interview/client-meeting-1.md) | 2026-10-19 피드백, 채택 결정, 가정과 후속 질문 | 작성됨 |
 | 6 | [프로젝트 제안서](docs/proposal/%E1%84%91%E1%85%B3%E1%84%85%E1%85%A9%E1%84%8C%E1%85%A6%E1%86%A8%E1%84%90%E1%85%B3%E1%84%8C%E1%85%A6%E1%84%8B%E1%85%A1%E1%86%AB%E1%84%89%E1%85%A5.docx) | 서비스 개요, 기능, 상태 흐름, 추진 계획 | 작성됨 — 미팅 피드백 반영 |
 | 6 | [제안서 작성 안내](docs/proposal/README.md) | 제안서 구성, 검토·제출 절차 | 참고 안내 |
-| 2주차-1 | [핵심 사용자 흐름](docs/requirements/user-flows.md) | 첫 데모 정상 흐름 1개와 상태 7개 | 작성됨 |
-| 2주차-1 | [백로그](docs/requirements/backlog.md) | 스토리 10개, 인수 조건, 채택·미확정 규칙 | 작성됨 — 난이도·재미 반영과 인식 기준 미확정 |
-| 2주차-1 | [MVP 범위](docs/decisions/mvp-scope.md) | 8주 포함·제외, 첫 데모, 제안서(v1) 차이와 합류 확인 | 작성됨 — US-08~10은 첫 데모 이후 구현 |
-| 2주차-1 | [완료 기준](docs/team/definition-of-done.md) | 인수 조건·실제 검증·승인·병합의 구분 | 활동 3 검토안 |
-| 2주차-1 | [팀 작업 규칙](docs/team/working-agreement.md) | 브랜치·이슈·PR·최신 커밋 승인·병합 | 작성됨 — 공통 완료 기준 연결 |
-| 2주차-1 | [스토리 이슈 양식](.github/ISSUE_TEMPLATE/user-story.md), [버그 이슈 양식](.github/ISSUE_TEMPLATE/bug.md) | 작업 시작 조건과 조건별 입력·기대·실제 결과 | 작성됨 |
-| 2주차-1 | [기술 스택 준비표](docs/decisions/stack-inputs.md) | 개인 경험 5행, 서비스 조건·제약·확인 질문 | 작성됨 — 개발 기간·설치·외부 서비스 미정 |
+
+| 2-1 | [핵심 사용자 흐름](docs/requirements/user-flows.md) | 첫 데모 정상 흐름 1개와 상태 7개 | 작성됨 |
+| 2-1 | [백로그](docs/requirements/backlog.md) | 스토리 10개, 인수 조건, 채택·미확정 규칙 | 작성됨 — 난이도·재미 반영과 인식 기준 미확정 |
+| 2-1 | [MVP 범위](docs/decisions/mvp-scope.md) | 8주 포함·제외, 첫 데모, 제안서(v1) 차이와 합류 확인 | 작성됨 — US-08~10은 첫 데모 이후 구현 |
+| 2-1 | [완료 기준](docs/team/definition-of-done.md) | 인수 조건·실제 검증·승인·병합의 구분 | 활동 3 검토안 |
+| 2-1 | [팀 작업 규칙](docs/team/working-agreement.md) | 브랜치·이슈·PR·최신 커밋 승인·병합 | 작성됨 — 공통 완료 기준 연결 |
+| 2-1 | [스토리 이슈 양식](.github/ISSUE_TEMPLATE/user-story.md), [버그 이슈 양식](.github/ISSUE_TEMPLATE/bug.md) | 작업 시작 조건과 조건별 입력·기대·실제 결과 | 작성됨 |
+| 2-1 | [기술 스택 준비표](docs/decisions/stack-inputs.md) | 개인 경험 5행, 서비스 조건·제약·확인 질문 | 작성됨 — 개발 기간·설치·외부 서비스 미정 |
 | 참고 | [기술 스택 문서](docs/STACK.md) | 기존 기술 선택·시연·배포안 | 준비표의 조건과 적용 여부 재확인 필요 |
 | 매일 | [양정우 2026-10-26 기록](logs/daily/2026-10-26-양정우.md) | 이번 작업 근거와 확인할 내용 | 작업 근거 초안 — 본인 회고 확인 필요 |
+
 
 ## 다음 정리할 내용
 
