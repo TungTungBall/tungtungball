@@ -66,6 +66,12 @@ LLM으로 맞춤 운동 커리큘럼과 운동 안내를 만들고, 카메라로
 | - | [클라이언트 미팅 1 기록](docs/interview/client-meeting-1.md) | 2026-10-19 피드백, 채택 결정, 가정과 후속 질문 | 작성됨 |
 | 6 | [프로젝트 제안서](docs/proposal/%E1%84%91%E1%85%B3%E1%84%85%E1%85%A9%E1%84%8C%E1%85%A6%E1%86%A8%E1%84%90%E1%85%B3%E1%84%8C%E1%85%A6%E1%84%8B%E1%85%A1%E1%86%AB%E1%84%89%E1%85%A5.docx) | 서비스 개요, 기능, 상태 흐름, 추진 계획 | 작성됨 — 미팅 피드백 반영 |
 | 6 | [제안서 작성 안내](docs/proposal/README.md) | 제안서 구성, 검토·제출 절차 | 참고 안내 |
+| 2-1 | [핵심 사용자 흐름](docs/requirements/user-flows.md) | 첫 데모에서 보여줄 핵심 사용자 흐름 | 작성됨 |
+| 2-1 | [백로그](docs/requirements/backlog.md) | 스토리와 인수 조건, 필수·선택 | 작성됨 |
+| 2-1 | [MVP 범위](docs/decisions/mvp-scope.md) | MVP 포함·제외와 제안서(v2)와 다른 점 | 작성됨 |
+| 2-1 | [기술 스택 입력](docs/decisions/stack-inputs.md) | 스택 결정 전 팀 경험과 조건 | 작성됨 |
+| 2-1 | [팀 작업 규칙](docs/team/working-agreement.md) | 팀 협업과 리뷰 규칙 | 작성됨 |
+| 2-1 | [이슈 양식](.github/ISSUE_TEMPLATE/) | 사용자 스토리·버그 이슈 양식 | 작성됨 |
 
 ## 다음 정리할 내용
 
