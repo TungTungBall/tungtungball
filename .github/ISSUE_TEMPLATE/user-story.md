@@ -27,7 +27,11 @@ labels: story
 
 본문의 담당자와 GitHub 이슈의 Assignees를 같은 계정 1명으로 지정합니다.
 
-백로그 ID는 `docs/requirements/backlog.md`, 기능 ID는 `docs/interview/mvp-assumptions-questions.md` 5-2에서 가져옵니다. 상태 이름은 `docs/domain/03-rules-states-llm.md`와 맞춥니다. 필요한 내용이 아직 없으면 먼저 요구사항을 정하고 관련 문서에 반영합니다. 이슈에서 새 번호나 상태를 임의로 만들지 않습니다.
+백로그 ID, 관련 기능 ID와 상태 전이는 `docs/requirements/backlog.md`의 해당 스토리에서 가져옵니다. 근거 문서는 백로그 상단의 `기준 문서`를 확인합니다.
+
+기본 근거는 `docs/interview/mvp-assumptions-questions.md` 5-2의 기능 목록과 `docs/domain/03-rules-states-llm.md`의 상태 전이입니다. 두 문서가 빈 양식이거나 해당 항목이 작성되지 않았다면, 현재 백로그에서 대체 근거로 지정한 `docs/proposal/프로젝트제안서.docx` Ⅳ-11·12·13과 `docs/requirements/user-flows.md`를 사용합니다. 이 경우 기존 스토리를 이슈로 옮기기 위해 빈 양식을 먼저 채울 필요는 없습니다.
+
+대체 근거를 썼다면 본문의 `근거` 칸에 문서 경로·절과 사용 이유를 적습니다. 백로그와 그 근거 문서에 없는 번호나 상태를 임의로 만들지 않습니다. 문서끼리 내용이 다르거나 필요한 요구사항을 어느 쪽에서도 찾지 못하면 그 부분을 `미확정`으로 적고 확인합니다.
 
 ## 작업 범위
 
