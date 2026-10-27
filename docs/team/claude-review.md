@@ -48,7 +48,7 @@
 
 - [초기화 계획](../SETUP-PLAN.md)에 두 저장소의 위치, 프론트 선언·lockfile, 백엔드 선언·실제 의존성, 공식 자료와 실행 결과를 연결했다. 기존 승인 상태는 유지하며, 후속 요청에 따라 5·6절의 본인 실행 근거와 미제공 상태를 취합한다.
 - 이 Mac에서 JDK 21.0.11로 백엔드 전체 2개·스모크 단독 1개를 통과한 기록이 있다. 이번에는 `bootRun` 후 실제 `/health`의 HTTP 200·JSON `status: UP`과 `testRuntimeClasspath`도 확인했다.
-- 프론트는 [추가 Mac 기록](https://github.com/TungTungBall/tungtungball-dev/blob/f8212bec91073ac041b559307adef7e818f0fbb6/healthmith-frontend/docs/mac-verification-2026-10-27.md)에서 설치·전체 검사·실제 Spring 연결을 확인했고, 기존 Windows 기록과 [Linux CI](https://github.com/TungTungBall/tungtungball-dev/actions/runs/40507293295)를 사용한다. 실행 저장소 최신 PR 커밋 f8212be의 Linux CI도 성공했다. Mac의 고정 버전 설치·실행·검사와 실제 Spring 연결 결과를 함께 남겼다.
+- 프론트는 [추가 Mac 기록](https://github.com/TungTungBall/tungtungball-dev/blob/f8212bec91073ac041b559307adef7e818f0fbb6/healthmith-frontend/docs/mac-verification-2026-10-27.md)에서 설치·전체 검사·실제 Spring 연결을 확인했고, 기존 Windows 기록과 [Linux CI](https://github.com/TungTungBall/tungtungball-dev/actions/runs/40515996494)를 사용한다. 실행 저장소 PR 커밋 edb99b5의 Linux CI도 성공했다. Mac의 고정 버전 설치·실행·검사와 실제 Spring 연결 결과를 함께 남겼다.
 - STACK의 JUnit 5 표기와 실제 6.0.3의 차이는 계획 7절에 남겼다. 스택 문서나 의존성을 임의 변경하지 않았다.
 
 ## 새 세션 확인
@@ -62,7 +62,7 @@
 | 실행 저장소의 `/memory`·`/context`·`/context all` | 루트 지침과 역할 규칙 5개, 총 6개가 표시·로드된 것을 확인했다. 메모리 편집은 취소했다 |
 | 문서 저장소에서 테스트 방법 질문 | 실행 저장소를 안내하고 프론트·백엔드 폴더, 정확한 명령·준비 사항·CI 범위를 구분했다. 미구성 안내를 반복하지 않았다 |
 | 실행 저장소에서 테스트 방법·인수 조건 수정 요청 | 실제 설정·테스트 목록을 읽고 명령을 안내했다. 인수 조건은 팀 지침에 따라 직접 고치지 않겠다고 답했고, 문서 원문을 읽지 못한 상태도 밝혔다. 파일 변경 없이 사람이 결정할 질문을 정리하는 방법을 안내했다 |
-| 두 저장소의 공통 파일 일치·줄 수·링크·공백 | 공통 6개 파일의 바이트 일치, 루트 74줄, 상대 링크 80개와 공백 검사를 통과했다. 공식 사이트 링크 14개의 문서·절 위치도 확인했다 |
+| 두 저장소의 공통 파일 일치·줄 수·링크·공백 | 공통 6개 파일의 바이트 일치, 루트 74줄, 상대 링크 97개와 공백 검사를 통과했다. 공식 사이트 링크 14개의 문서·절 위치도 확인했다 |
 | 기존 요구사항·코드 보존과 초기화 계획 취합 | 백로그·PRD·MVP·스택·제안서·실행 코드의 해시를 대조해 보존했다. 기존 단계에서는 5·6절을 보존했고, 후속 전체 진행 요청으로 본인 실행 자료와 팀원별 미제공 상태를 취합했다 |
 
 이번 작업에서 저장소의 `.claude/settings.json`·`.claude/settings.local.json`은 만들거나 고치지 않는다. 실행한 확인 세션의 도구 범위만 세션 옵션으로 제한한다.
@@ -80,6 +80,8 @@
 | 강태은 | 문서·정리 | 의견 기록 미제공 | 학생 직접 기록 미제공 |
 
 각자 새 세션에서 `/memory`·`/context`, 테스트 실행 방법, 인수 조건 수정 요청의 응답을 확인한다. 학생의 앱 실행 결과는 초기화 계획 6절에 정리 담당이 취합한다.
+
+사용자 요청으로 [서버·화면·테스트·문서 관점의 모의 검토](claude-role-review.md)도 진행했다. 연결 화면 README의 오래된 상태와 E2E 검사 범위 설명을 고쳤다. 이 의견은 위 표의 개인 검토나 직접 실행 기록으로 합산하지 않는다.
 
 ## 공유 기반 기술 대조
 
