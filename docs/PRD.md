@@ -49,10 +49,11 @@
 
 ## 3. 기술 스택
 
-- 선택한 안: 기존 `STACK.md`의 A안. Next.js·TypeScript 통합형에 MediaPipe, Gemini API, Supabase를 사용한다.
+- 선택한 안: `STACK.md`의 B안 (2026-10-27 변경). Next.js·TypeScript 프론트엔드와 Java·Spring Boot·Spring WebFlux 백엔드를 분리하고, MediaPipe, Gemini API, Supabase를 사용한다.
+- 역할 분담: 카메라·포즈 인식·횟수 판정은 브라우저, 업무 API·LLM 호출·출력 검증·데이터 접근은 WebFlux 백엔드가 담당한다. DB·인증은 Supabase를 유지한다.
 - 기술 구성과 선택 이유: [기술 스택 결정](STACK.md).
 
-무료 사용과 시연 환경 등 현재 팀 조건에 이 안을 적용할 수 있는지는 재확인이 필요하다. 남은 항목은 [준비표의 확인 질문](decisions/stack-inputs.md#아직-모르는-것)을 따른다.
+무료 사용과 시연 환경 등 현재 팀 조건에 이 안을 적용할 수 있는지는 재확인이 필요하다. 특히 별도 WebFlux 서버의 호스팅과 API·CORS 설정을 확인한다. 남은 항목은 [준비표의 확인 질문](decisions/stack-inputs.md#아직-모르는-것)을 따른다.
 
 - 현재 기술 선택의 근거는 내용이 작성된 `STACK.md`다. `STACK_new.md`는 빈 배포 양식이므로 새로운 선택안으로 읽지 않는다.
 - 버전·호환성·설치 명령과 실제 실행 결과는 별도 초기화 계획에서 공식 문서를 확인해 기록한다. 기술 이름이 적혀 있다는 이유로 설치·실행까지 검증됐다고 판단하지 않는다.

@@ -2,47 +2,65 @@
 
 ## 1. 결정 요약
 
-헬스미스는 **Next.js와 TypeScript 기반의 반응형 웹 애플리케이션**으로 개발한다.
+헬스미스는 **Next.js·TypeScript 프론트엔드와 Java·Spring Boot·Spring WebFlux 백엔드를 분리한 반응형 웹 애플리케이션**으로 개발한다.
 카메라 영상은 브라우저에서 MediaPipe Pose Landmarker로 처리하고 서버로 전송하거나 저장하지 않는다.
-LLM 호출은 Next.js 서버 API에서 수행하며, 운동 기록과 피드백은 Supabase PostgreSQL에 저장한다.
+LLM 호출과 업무 API는 Spring WebFlux 백엔드에서 수행하며, 운동 기록과 피드백은 Supabase PostgreSQL에 저장한다.
+
+- 변경일: 2026-10-27
+- 변경 내용: 백엔드를 Spring WebFlux로 선택한다. 기존 비교 후보의 Python·FastAPI와 기존 최종안의 Next.js Route Handlers를 업무 API에 사용하지 않는다.
 
 | 영역 | 선택 기술 |
 | --- | --- |
-| 언어 | TypeScript |
+| 언어 | TypeScript (프론트엔드), Java (백엔드) |
 | 프론트엔드 | Next.js App Router, React |
 | UI | Tailwind CSS, shadcn/ui |
 | 포즈 인식 | MediaPipe Tasks Vision Pose Landmarker |
 | 횟수 판정 | 관절 각도와 상태 머신을 이용한 규칙 기반 로직 |
 | 영상 처리 | 브라우저, Web Worker |
-| 서버 API | Next.js Route Handlers |
+| 서버 API | Spring Boot, Spring WebFlux, Reactor Netty |
+| 외부 API 호출 | Spring WebClient |
 | LLM | Gemini API Flash 계열 모델 |
-| LLM 출력 검증 | Structured Output, Zod |
+| LLM 출력 검증 | Structured Output, Jackson DTO 역직렬화, Jakarta Bean Validation, 업무 규칙 검증 |
 | 데이터베이스 | Supabase PostgreSQL |
-| 인증 | Supabase Auth |
-| 단위 테스트 | Vitest |
+| 데이터 접근 | Spring WebClient로 Supabase Data API 호출 |
+| 인증 | Supabase Auth, Spring Security의 JWT 검증 |
+| 프론트엔드 단위 테스트 | Vitest |
+| 백엔드 테스트 | JUnit 5, Reactor Test, WebTestClient |
 | E2E 테스트 | Playwright |
 | CI | GitHub Actions |
-| 배포 | Vercel, Supabase |
-| 패키지 관리 | pnpm |
+| 배포 | 프론트엔드 Vercel, DB·인증 Supabase, WebFlux 서버 별도 배포 (호스팅 미정) |
+| 패키지·빌드 관리 | pnpm (프론트엔드), Gradle Wrapper (백엔드) |
+
+Java·Spring Boot 등 구체적인 버전과 호환성, 설치·실행 결과는 [초기화 계획](SETUP-PLAN.md)에 별도로 기록한다.
 
 ## 2. 후보 비교
 
 | 비교 항목 | 후보 A 웹 통합형 | 후보 B 프론트엔드 백엔드 분리형 |
 | --- | --- | --- |
-| 프론트엔드 | Next.js, TypeScript | React와 Vite, TypeScript |
-| 백엔드 | Next.js Route Handlers | FastAPI, Python |
-| 포즈 인식 | 브라우저 MediaPipe | 브라우저 MediaPipe 또는 Python 서버 |
-| 데이터베이스 | Supabase PostgreSQL | PostgreSQL |
-| 배포 | Vercel과 Supabase | Vercel과 별도 Python 서버 |
-| 사용하는 언어 | TypeScript 하나 | TypeScript와 Python |
+| 프론트엔드 | Next.js, TypeScript | Next.js, TypeScript |
+| 백엔드 | Next.js Route Handlers | Spring Boot, Spring WebFlux, Java |
+| 포즈 인식 | 브라우저 MediaPipe | 브라우저 MediaPipe |
+| 데이터베이스 | Supabase PostgreSQL | Supabase PostgreSQL |
+| 배포 | Vercel과 Supabase | Vercel, Supabase와 별도 WebFlux 서버 |
+| 사용하는 언어 | TypeScript 하나 | TypeScript와 Java |
 | 학습량 | 비교적 적음 | 비교적 많음 |
 | 배포와 통합 | 단순함 | API, CORS, 서버 배포를 추가로 관리해야 함 |
-| 커스텀 ML 확장 | 보통 | 유리함 |
-| 11월 16일 MVP 가능성 | 높음 | 상대적으로 낮음 |
+| 서버 역할 | 웹 프로젝트 안에서 업무 API 처리 | Java 서버에서 업무 API와 외부 호출 처리 |
+| 일정 영향 | 서버 운영 부담이 적음 | 별도 서버 구성·통합·배포 시간을 확보해야 함 |
 
-**최종 결정은 후보 A 웹 통합형이다.**
+**최종 결정은 후보 B 프론트엔드 백엔드 분리형이다.**
 
-현재 MVP는 새로운 포즈 모델을 학습하는 프로젝트가 아니다. 기존 Pose Landmarker로 관절 위치를 얻고, 관절 각도와 동작 상태를 이용해 횟수를 판정하면 된다. 따라서 Python 서버를 별도로 운영할 이점보다 개발과 배포 복잡도가 더 크다. 한 언어와 한 웹 프로젝트로 통일해 카메라, 게임 진행, LLM, 데이터 저장을 빠르게 연결하는 편이 일정에 적합하다.
+2026-10-27 백엔드 변경 요청을 반영해 Spring WebFlux를 선택했다. [팀원 경험](decisions/stack-inputs.md#팀원별-경험)에 있는 Java·Spring·WebFlux 경험을 활용하고, LLM·데이터 API 호출을 WebClient로 비동기 처리한다. 별도 API 계약, CORS와 서버 배포를 관리해야 하므로 초기화 계획에 포함한다. 실제 시연 날짜와 남은 개발 시간은 준비표의 미정 상태를 따른다.
+
+포즈 인식과 횟수 판정은 계속 브라우저에서 수행한다. WebFlux 백엔드는 커리큘럼 생성·검증, 운동 기록과 피드백 저장을 맡는다.
+
+### 프론트엔드와 백엔드 연결
+
+- Next.js는 화면과 브라우저 로직을 맡고, 업무 API 요청은 Spring WebFlux 서버로 보낸다.
+- Gemini API 키와 외부 서비스 비밀 값은 백엔드 환경 변수에서 관리한다.
+- 개발·배포 환경별 API 주소를 분리하고, 백엔드 CORS에는 허용할 프론트엔드 출처를 명시한다.
+- WebClient 호출에는 타임아웃과 오류 처리를 구성하고, 요청 처리 경로에서 `block()`이나 블로킹 I/O를 사용하지 않는다.
+- 프론트엔드와 백엔드는 각각 빌드·테스트·배포한다. WebFlux 서버의 무료 호스팅 가능 여부는 준비표의 제약 확인 항목으로 남긴다.
 
 ## 3. 프로젝트 요구사항과 선택 근거
 
@@ -59,7 +77,8 @@ LLM 호출은 Next.js 서버 API에서 수행하며, 운동 기록과 피드백�
 
 - LLM은 운동 커리큘럼 초안과 Internal Focus 지시어만 만든다.
 - LLM은 게임의 단계 통과, 횟수 인정 또는 운동 완료를 결정하지 않는다.
-- 서버에서 JSON Schema 기반 Structured Output으로 결과를 받고 Zod로 다시 검증한다.
+- Spring WebClient로 Gemini API를 호출하고 JSON Schema 기반 Structured Output으로 결과를 받는다.
+- 백엔드에서 Jackson으로 DTO에 역직렬화하고 Jakarta Bean Validation과 업무 규칙으로 필수 필드·범위·지원 운동을 검증한다. LLM 응답 DTO의 검증도 명시적으로 실행한다.
 - 결과에 포함된 운동 ID가 지원 운동 목록에 있는지 확인한다.
 - 경험 수준별 횟수, 세트, 휴식 시간 상한을 규칙으로 검사한다.
 - 검증을 통과한 초안도 사용자가 확인한 후에만 게임에 적용한다.
@@ -81,6 +100,8 @@ LLM 호출은 Next.js 서버 API에서 수행하며, 운동 기록과 피드백�
 
 사용자별 데이터에는 Row Level Security를 적용한다. 첫 시연에서는 계정 기능보다 핵심 사이클을 우선하고, 인증이 필요하면 Supabase 익명 인증으로 시작한 뒤 이메일 로그인을 추가한다.
 
+브라우저는 Supabase Auth에서 받은 사용자 액세스 토큰을 WebFlux API에 전달하고, 백엔드는 Spring Security로 JWT를 검증한다. 백엔드는 Supabase Data API에 publishable key를 `apikey` 헤더로, 사용자 JWT를 `Authorization: Bearer` 헤더로 전달해 사용자별 RLS 정책을 적용한다. 일반 사용자 요청에 RLS를 우회하는 service role·secret key를 사용하지 않는다. JWT 서명 알고리즘·issuer·공개키 설정은 실제 Supabase 프로젝트에 맞춰 초기화 때 확인한다.
+
 ## 4. 개인정보와 안전 경계
 
 다음 정보는 서버와 LLM에 보내지 않는다.
@@ -95,15 +116,23 @@ LLM 호출은 Next.js 서버 API에서 수행하며, 운동 기록과 피드백�
 
 ## 5. 테스트 기준
 
-### Vitest
+### Vitest (프론트엔드)
 
 - 관절 각도 계산
 - 자세 상태 전이
 - 한 동작을 여러 번 세지 않는 디바운스 규칙
 - 낮은 신뢰도에서 횟수를 세지 않는 규칙
-- 커리큘럼 JSON 검증
-- 허용되지 않은 운동과 안전 상한 거부
 - 게임의 시작, 진행, 중단, 재개, 포기와 완료 상태 전이
+
+### JUnit 5, Reactor Test, WebTestClient (백엔드)
+
+- 커리큘럼 JSON 역직렬화와 DTO 검증
+- 허용되지 않은 운동과 안전 상한 거부
+- WebClient 외부 호출의 성공·타임아웃·실패 처리
+- Reactor Test로 비동기 처리의 결과와 오류 검증
+- WebTestClient로 API 입력 검증, 상태 코드와 응답 형식 확인
+- 누락·만료·잘못된 JWT 거부와 사용자별 데이터 접근 제한
+- Supabase Data API 호출 시 사용자 JWT 전달과 RLS 적용 확인
 
 ### Playwright
 
@@ -118,18 +147,18 @@ LLM 호출은 Next.js 서버 API에서 수행하며, 운동 기록과 피드백�
 
 ## 6. 구현 순서
 
-1. Next.js 프로젝트와 CI를 구성한다.
-2. Supabase 테이블과 접근 정책을 구성한다.
+1. Next.js 프론트엔드와 Spring Boot·WebFlux 백엔드 프로젝트, pnpm·Gradle 기반 CI를 구성한다.
+2. API 계약·CORS·환경 변수·상태 확인 API를 정리하고, Supabase 테이블·RLS·인증과 WebClient 데이터 접근을 구성한다.
 3. 스쿼트 1종의 카메라 화면과 Pose Landmarker를 연결한다.
 4. 각도 기반 횟수 판정과 단위 테스트를 작성한다.
 5. 커리큘럼 확정부터 게임 완료까지 상태 흐름을 연결한다.
-6. Gemini API 커리큘럼 생성과 출력 검증을 연결한다.
+6. WebFlux 백엔드에 WebClient 기반 Gemini API 커리큘럼 생성과 DTO·업무 규칙 검증을 연결한다.
 7. 운동 후 설문과 다음 커리큘럼 반영을 구현한다.
 8. 지원 운동을 2~3종으로 확대하고 E2E 테스트를 보강한다.
 
 ## 7. 다시 검토할 조건
 
-다음 조건이 생기면 Python 백엔드 또는 별도 추론 서비스를 다시 검토한다.
+다음 조건이 생기면 Spring WebFlux API와 분리된 추론 서비스 또는 클라이언트 구성을 다시 검토한다.
 
 - 자체 포즈 모델을 학습해야 하는 경우
 - 브라우저에서 목표 기기의 실시간 처리 속도를 확보하지 못한 경우
@@ -140,10 +169,16 @@ LLM 호출은 Next.js 서버 API에서 수행하며, 운동 기록과 피드백�
 
 - [MediaPipe Pose Landmarker 웹 예제](https://github.com/google-ai-edge/mediapipe-samples/blob/main/examples/pose_landmarker/js/README.md)
 - [MediaPipe Tasks Vision 웹 문서](https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/tasks/web/vision/README.md)
-- [Next.js Route Handlers](https://nextjs.org/docs/app/getting-started/route-handlers)
+- [Spring WebFlux](https://docs.spring.io/spring-framework/reference/web/webflux.html)
+- [Spring WebClient](https://docs.spring.io/spring-framework/reference/web/webflux-webclient.html)
+- [Spring WebFlux Validation](https://docs.spring.io/spring-framework/reference/web/webflux/controller/ann-validation.html)
+- [Spring Security Reactive JWT](https://docs.spring.io/spring-security/reference/reactive/oauth2/resource-server/jwt.html)
+- [WebTestClient](https://docs.spring.io/spring-framework/reference/testing/webtestclient.html)
 - [Gemini Structured Output](https://ai.google.dev/gemini-api/docs/structured-output?lang=web)
 - [Supabase Auth](https://supabase.com/docs/guides/auth)
 - [Supabase 데이터 보안](https://supabase.com/docs/guides/database/secure-data)
+- [Supabase Data API](https://supabase.com/docs/guides/api)
+- [Supabase API 키](https://supabase.com/docs/guides/getting-started/api-keys)
 - [Vitest](https://vitest.dev/guide/)
 - [Playwright](https://playwright.dev/docs/intro)
 
