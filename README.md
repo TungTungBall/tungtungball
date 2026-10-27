@@ -52,6 +52,19 @@ LLM으로 맞춤 운동 커리큘럼과 운동 안내를 만들고, 카메라로
 | LLM이 서비스 기능 안에서 쓰인다 | 운동 커리큘럼 초안과 운동 안내 생성, 설문 피드백을 반영한 다음 루틴 구성. 사용자가 초안을 확인하고 시작 여부 결정 | [제안서](docs/proposal/%E1%84%91%E1%85%B3%E1%84%85%E1%85%A9%E1%84%8C%E1%85%A6%E1%86%A8%E1%84%90%E1%85%B3%E1%84%8C%E1%85%A6%E1%84%8B%E1%85%A1%E1%86%AB%E1%84%89%E1%85%A5.docx) Ⅳ-13, [미팅 기록](docs/interview/client-meeting-1.md) |
 | 핵심 대상에 상태 전이가 있다 | 현재 첫 데모는 시작 전 → 채굴 → 쪼개기 → 세척 → 가공 → 연마 → 게임 완료. 초안 반려는 필수 예외다. 중단·재개·포기는 8주 MVP에 포함하며 스토리 작성이 남았다. 단계 실패(US-06)는 이번 MVP에서 제외했다 | [사용자 흐름](docs/requirements/user-flows.md), [제안서와의 차이](docs/decisions/mvp-scope.md#제안서v1와-다른-점) |
 
+## 설치와 실행
+
+설계·요구사항은 이 저장소에서, 애플리케이션은 [실행 저장소](https://github.com/TungTungBall/tungtungball-dev)에서 관리합니다.
+코드를 이 문서 저장소로 옮기거나 여기서 프론트엔드 명령을 실행하지 않습니다.
+
+| 실행 위치 (실행 저장소 기준) | 기본 명령 | 안내 |
+| --- | --- | --- |
+| `healthmith-frontend/` | `pnpm dev` / `pnpm test:unit` | [설치·실행·E2E 방법](https://github.com/TungTungBall/tungtungball-dev/blob/main/healthmith-frontend/README.md) |
+| `healthmith-backend/` | `./gradlew bootRun` / `./gradlew test` | [JDK 21·health 스모크 방법](https://github.com/TungTungBall/tungtungball-dev/blob/main/healthmith-backend/README.md) |
+
+실제 버전·명령·검증 환경은 [초기화 계획](docs/SETUP-PLAN.md)에 정리했습니다.
+[Claude 팀 지침](CLAUDE.md)과 [검토 기록](docs/team/claude-review.md)은 전원 검토 전 수정안입니다.
+
 ## 문서 지도
 
 상태는 저장소에 작성된 내용을 기준으로 표시했습니다. 작성됨은 구현·검증 완료를 뜻하지 않습니다. 활동 2의 제안 규칙과 활동 3의 범위안은 팀 확인이 필요하며, 원래 조사·설계 양식의 보완도 남아 있습니다.

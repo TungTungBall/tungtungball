@@ -1,106 +1,117 @@
 # 프로젝트 초기화 계획과 실행 확인
 
-> **저장 위치:** `docs/SETUP-PLAN.md`
-
-> **사용 방법**
-> 1. **만들기 전에** 1~4절을 채웁니다. Plan 모드로 받은 계획을 팀이 읽고 고친 뒤 승인한 내용입니다. 만든 뒤에는 실제 결과와 비교합니다(7절).
-> 2. 범위는 **실행되는 최소 구조**까지입니다. 폴더·의존성·기본 화면·서버 시작·실행 방법. **PRD의 실제 기능은 만들지 않습니다.**
-> 3. 스택과 버전은 `STACK.md`를 따릅니다. **설치와 초기화는 Claude가 아니라 학생이 공식 문서를 보고 직접 합니다.** 확인한 공식 문서의 **주소와 절**, 직접 실행한 명령을 1·3절에 적습니다. 공식 문서를 확인하지 못한 것은 `미확인`, 확인했으나 주소·절이 전달되지 않은 것은 `기록 미제공`으로 씁니다. 최신 버전으로 무조건 바꾸지 않습니다.
-> 계획(Claude가 제안)과 공식 문서가 다르면 **공식 문서를 따르고** 7절에 차이를 적습니다.
-> 4. **5절과 6절은 정리 담당 한 사람이 적습니다.** 5명이 같은 표를 동시에 고치면 충돌이 납니다. 나머지는 팀 채팅에 올립니다.
-> 5. 6절 실행 확인은 **5명 모두**, 각자 자기 Mac에서 실행한 결과입니다. "AI가 완료라고 답함"은 확인이 아닙니다. 실행하지 않은 것은 `미실행`, 테스트가 아직 없으면 `테스트 미구성`으로 씁니다.
-> 6. `>`로 시작하는 안내 문장은 지워도 됩니다.
-
 - 갱신일: 2026-10-27
-- 상태: 계획 승인 및 검증 완료(사용자 확인). 이번 갱신에서는 설치·테스트를 재실행하지 않았다.
-- 근거: `STACK.md`, `PRD.md`(v0.1), `mvp-scope.md`
+- 상태: 기존 계획 승인·검증 완료(사용자 확인)를 유지한다. 이번 보완은 실제 코드·공식 자료·실행 기록의 연결이며 전원 검토나 개인별 Mac 실행을 새로 확인했다는 뜻이 아니다.
+- 설계 근거: [STACK](STACK.md), [PRD](PRD.md), [MVP 범위](decisions/mvp-scope.md).
+- 코드 근거: [실행 저장소 b030df9](https://github.com/TungTungBall/tungtungball-dev/tree/b030df968de12c07a26585cf517a638ceca06401). 이후 파일이 바뀌면 선언·실행 기록도 함께 확인한다.
 
-2026-10-27 스택 변경을 반영해 Next.js·TypeScript 프론트엔드와 Java·Spring Boot·Spring WebFlux 백엔드를 각각 초기화한다. 프론트엔드는 pnpm, 백엔드는 Gradle Wrapper를 사용한다. 계획 승인과 검증은 모두 완료됐다는 사용자 확인을 반영한다. 아래 표에서 구체적인 값이나 근거가 제공되지 않은 칸은 기록 미제공 상태를 뜻하며, 검증 미완료를 뜻하지 않는다.
+범위는 실행되는 최소 구조다. 이미 만든 프로젝트에 생성기를 다시 실행하거나 PRD의 실제 기능을 추가하지 않는다. 설치·최초 초기화는 학생이 공식 문서를 보고 직접 하는 수업 절차를 따른다. 기록에 없는 학생의 직접 실행을 만들어 적지 않는다. 비밀 값은 공유하지 않는다.
 
-초기화 계획에는 프론트엔드의 백엔드 API 주소, 서버 포트와 CORS 허용 출처, 백엔드의 Gemini·Supabase 설정, JWT 검증과 사용자 토큰 전달, 각 프로젝트의 빌드·테스트 및 별도 서버 배포 환경을 포함한다. 비밀 값은 기록하지 않는다. 무료 호스팅은 미정이며 [준비표](decisions/stack-inputs.md#아직-모르는-것)의 제약을 확인한다.
+이 문서는 문서 저장소에 두고 코드는 별도 실행 저장소에서 관리한다. 5·6절은 정리 담당의 기존 기록을 보존했다. 각자의 구체적인 실행 자료는 정리 담당에게 전달한다.
 
 ## 1. 사용할 기술과 버전
 
-- 기록일: 2026-10-27
-- 근거 ① **사용자 확인**: 계획 승인은 이미 끝났으며 검증도 모두 완료됐다고 사용자가 확인했다. 검증자, 실제 검증일, 명령별 로그와 공식 문서 주소·절은 별도로 제공되지 않았다. 이번 기록일을 실제 검증일로 간주하지 않는다.
-- 근거 ② **package.json 선언값**: `healthmith-frontend/package.json`(저장소 밖 로컬 작업 폴더)의 dependencies, devDependencies, packageManager, engines를 직접 읽은 값이다. lockfile과 실제 설치 버전의 대조 자료는 **기록 미제공**이다.
-- 백엔드를 포함한 검증 완료 상태는 사용자 확인을 근거로 기록한다. 백엔드의 정확한 버전·실행 경로·명령은 이 package.json에 없고 별도 자료도 제공되지 않아 값을 임의로 채우지 않는다.
-- 아래의 `기록 미제공`은 세부 근거가 이 문서에 전달되지 않았다는 뜻이다. 검증을 다시 수행해야 한다는 뜻이 아니다.
+- 프론트 선언과 잠금 파일: [package.json](https://github.com/TungTungBall/tungtungball-dev/blob/b030df9/healthmith-frontend/package.json), [pnpm-lock.yaml](https://github.com/TungTungBall/tungtungball-dev/blob/b030df9/healthmith-frontend/pnpm-lock.yaml). 직접 의존성의 specifier와 lockfile importer를 대조했다.
+- 백엔드: [build.gradle](https://github.com/TungTungBall/tungtungball-dev/blob/b030df9/healthmith-backend/build.gradle), [wrapper 설정](https://github.com/TungTungBall/tungtungball-dev/blob/b030df9/healthmith-backend/gradle/wrapper/gradle-wrapper.properties), `./gradlew dependencies --configuration testRuntimeClasspath --no-daemon --console=plain`의 실제 결과를 대조했다.
+- 아래 조회일은 모두 2026-10-27이다. 확인 방식은 파일·공식 자료 조회이며 학생 개인별 직접 확인의 이름·날짜를 대신하지 않는다. 최신 버전과 프로젝트가 선택한 버전은 구분하며 자동으로 업데이트하지 않는다.
+- npm 최신 안정판은 공식 registry의 각 패키지 `latest` 태그 기준이다. 예: [Next.js](https://registry.npmjs.org/next/latest), [pnpm](https://registry.npmjs.org/pnpm/latest), [TypeScript](https://registry.npmjs.org/typescript/latest).
 
-| 기술 | 사용할 버전 (근거 ②) | 최신 안정 버전 | 호환성·제약 | 공식 문서 (주소·절) | 확인한 사람 | 확인 날짜 |
-| --- | --- | --- | --- | --- | --- | --- |
-| Node.js | `24.x` (`engines.node`, 허용 범위). 정확한 설치 버전은 미제공 | 기록 미제공 | `@types/node` 24.19.2는 타입 정의 패키지의 버전이며 Node.js 버전이 아니다 | 기록 미제공 | 미제공 | 미제공 |
-| pnpm | `11.25.0` (`packageManager`, `engines.pnpm`) | 기록 미제공 | engines에 정확한 버전으로 고정되어 있다. Node 24.x와의 호환은 기록 미제공 | 기록 미제공 | 미제공 | 미제공 |
-| Next.js (App Router) | `16.4.3` | 기록 미제공 | `eslint-config-next`도 16.4.3으로 선언되어 있다(공식 호환성은 기록 미제공) | 기록 미제공 | 미제공 | 미제공 |
-| React / React DOM | `19.3.0` / `19.3.0` | 기록 미제공 | `@types/react`·`@types/react-dom` 19.3.0 | 기록 미제공 | 미제공 | 미제공 |
-| TypeScript | `5.9.3` | 기록 미제공 | 기록 미제공 | 기록 미제공 | 미제공 | 미제공 |
-| Tailwind CSS | `4.3.3` | 기록 미제공 | `@tailwindcss/turbopack` 4.3.3이 함께 선언되어 있다. Next.js 16.4.3 공식 안내와 맞는 연결 방식인지는 기록 미제공 | 기록 미제공 | 미제공 | 미제공 |
-| ESLint | `9.39.5` | 기록 미제공 | `eslint-config-next` 16.4.3 | 기록 미제공 | 미제공 | 미제공 |
-| Vitest | `5.0.5` | 기록 미제공 | 기록 미제공 | 기록 미제공 | 미제공 | 미제공 |
-| Playwright | `@playwright/test` `1.64.1` | 기록 미제공 | 의존성 등록만 확인했다. 브라우저 설치, 설정 파일, E2E 테스트 작성은 기록 미제공 | 기록 미제공 | 미제공 | 미제공 |
-| shadcn/ui | `shadcn` `4.22.1` | 기록 미제공 | 의존성 등록만 확인했다. UI 구성(설정 파일, 추가한 컴포넌트)은 기록 미제공 | 기록 미제공 | 미제공 | 미제공 |
-| 함께 선언된 UI 패키지 | `@base-ui/react` 1.9.0, `class-variance-authority` 0.7.1, `cn` 0.5.0, `lucide-react` 1.61.0, `tw-animate-css` 1.4.0 | 기록 미제공 | 각 패키지가 필요한지와 용도는 기록 미제공(특히 `cn`) | 기록 미제공 | 미제공 | 미제공 |
-| Java (JDK) | 기록 미제공 | 기록 미제공 | 기록 미제공 | 기록 미제공 | 기록 미제공 | 기록 미제공 |
-| Spring Boot · Spring WebFlux | 기록 미제공 | 기록 미제공 | 기록 미제공 | 기록 미제공 | 기록 미제공 | 기록 미제공 |
-| Gradle Wrapper | 기록 미제공 | 기록 미제공 | 기록 미제공 | 기록 미제공 | 기록 미제공 | 기록 미제공 |
-| JUnit 5 · Reactor Test · WebTestClient | 기록 미제공 | 기록 미제공 | 기록 미제공 | 기록 미제공 | 기록 미제공 | 기록 미제공 |
+| 기술 | 프로젝트 버전·선언 | 조회한 안정 버전 | 호환성·현재 근거 | 공식 문서·확인한 절 |
+| --- | --- | --- | --- | --- |
+| Node.js | engines `24.x`, `.node-version` `24.20.0`. 기존 Windows 기록도 24.20.0 | 24계열 LTS `24.22.1` | `@types/node` 24.19.2는 런타임 버전이 아니다. 이번 Mac 기본 셸은 25.2.1이라 프론트 재검사에 쓰지 않았다 | [배포 목록](https://nodejs.org/dist/index.json), [Next 설치 — System requirements](https://nextjs.org/docs/app/getting-started/installation#system-requirements) |
+| pnpm | `11.25.0` | `12.15.0` | packageManager·engines가 고정한다. 현재 셸의 12.14.0으로 요구 버전을 바꾸지 않는다 | [설치 — Compatibility](https://pnpm.io/installation), [install — frozen-lockfile](https://pnpm.io/cli/install#--frozen-lockfile) |
+| Next.js | `16.4.3` | `16.4.3` | App Router. Node 요구값 `>=20.9.0`, eslint-config-next도 16.4.3 | [CLI — dev, build, start, typegen](https://nextjs.org/docs/app/api-reference/cli/next) |
+| React / React DOM | `19.3.0` / `19.3.0` | `19.3.1` / `19.3.1` | 선언·lockfile 일치. 최신 패치로 이번에 올리지 않는다 | [기존 프로젝트에 React 추가](https://react.dev/learn/add-react-to-an-existing-project) |
+| TypeScript | `5.9.3` | `7.0.2` | 기존 빌드·타입 검사 결과는 선택한 5.9.3 기준 | [tsconfig — noEmit](https://www.typescriptlang.org/tsconfig/noEmit.html) |
+| Tailwind CSS | `4.3.3`, `@tailwindcss/turbopack` `4.3.3` | `4.3.3` | 생성기의 Turbopack 구성을 유지한다. 별도 PostCSS 구성을 중복 추가하지 않는다 | [Next.js 설치 가이드](https://tailwindcss.com/docs/installation/framework-guides/nextjs), 기존 [초기화 기록](https://github.com/TungTungBall/tungtungball-dev/blob/b030df9/healthmith-frontend/docs/setup-log.md#계획과-실제의-차이제약) |
+| ESLint | `9.39.5`, eslint-config-next `16.4.3` | `10.13.0` | 9계열 지원 종료. 기존 기록상 하위 플러그인의 10 미지원으로 유지한 조합이며 갱신은 별도 작업 | [Version Support — Current Release Lines](https://eslint.org/version-support/) |
+| Vitest | `5.0.5` | `5.0.5` | Node 요구값 `^22.12.0` 또는 `^24.0.0` 또는 `>=26.0.0`. 현재 Node 24 선택과 맞는다 | [시작 — Writing Tests](https://vitest.dev/guide/), [공식 패키지 메타데이터](https://registry.npmjs.org/vitest/5.0.5) |
+| Playwright | `@playwright/test` `1.64.1` | `1.64.1` | 설정·테스트 파일이 있으며 Chromium 데스크톱·모바일 2프로젝트. 모바일은 에뮬레이션 | [브라우저 설치](https://playwright.dev/docs/browsers), [Web server](https://playwright.dev/docs/test-webserver) |
+| shadcn/ui | CLI `4.22.1` | `4.22.1` | components.json·button.tsx·기본 테마가 있다. 패키지 등록뿐인 상태가 아니다 | [Next.js — Existing Project](https://ui.shadcn.com/docs/installation/next) |
+| UI 보조 패키지 | base-ui 1.9.0, cva 0.7.1, cn 0.5.0, lucide-react 1.61.0, tw-animate-css 1.4.0 | 각 선택 버전과 동일, lucide-react만 1.62.0 | button.tsx가 base-ui·cva·cn을 사용한다. cn은 클래스 합성과 충돌 정리 유틸리티이며 기존 단위 검사 2개가 있다. 각 패키지의 사용 여부를 동일하게 단정하지 않는다 | [실제 버튼 소스](https://github.com/TungTungBall/tungtungball-dev/blob/b030df9/healthmith-frontend/src/components/ui/button.tsx), [단위 검사](https://github.com/TungTungBall/tungtungball-dev/blob/b030df9/healthmith-frontend/tests/unit/utils.test.ts) |
+| JDK | toolchain `21`, 이 Mac 실행 `21.0.11` | 21계열 최신 패치는 확인 불가 | Java와 Gradle을 새로 설치하지 않고 기존 JDK 21로 실행했다 | [Spring Boot — System Requirements](https://docs.spring.io/spring-boot/system-requirements.html) |
+| Spring Boot / WebFlux | `4.1.2` / Spring Framework `7.0.10` | 공식 현재 문서 `4.1.2` / `7.0.10` | Boot는 Java 17 이상·Gradle 8.14 이상 또는 9.x 지원. 프로젝트는 JDK 21·Gradle 9.8.2 사용 | [System Requirements](https://docs.spring.io/spring-boot/system-requirements.html), [WebFlux](https://docs.spring.io/spring-framework/reference/web/webflux.html) |
+| Gradle Wrapper | `9.8.2` | `9.8.2` | 저장소 wrapper 사용. 시스템 Gradle 설치가 필요하지 않다 | [Wrapper — Using the Gradle Wrapper](https://docs.gradle.org/current/userguide/gradle_wrapper.html#sec:using_wrapper), [공식 현재 버전](https://services.gradle.org/versions/current) |
+| JUnit Jupiter / Platform | 실제 해석 `6.0.3` | `6.1.3` | STACK의 JUnit 5 표기와 차이가 있다. Boot 의존성 관리를 따르며 임의 다운그레이드하지 않는다 | [Boot 테스트 — Testing With a Running Server](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html#testing.spring-boot-applications.with-running-server), [Maven 메타데이터](https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter/maven-metadata.xml) |
+| Reactor Test | 실제 해석 `3.8.8` | `3.8.8` (RC 제외) | Boot가 관리한다. 현재 health 스모크가 Reactor Test API로 별도 시나리오를 검증하는 것은 아니다 | [Reactor testing](https://projectreactor.io/docs/core/release/reference/testing.html), [Maven 메타데이터](https://repo.maven.apache.org/maven2/io/projectreactor/reactor-test/maven-metadata.xml) |
+| WebTestClient | spring-test `7.0.10` | Framework 현재 `7.0.10` | `HealthSmokeTest`에서 실제 서버에 연결해 사용한다 | [WebTestClient — Bind to Server, JSON Content](https://docs.spring.io/spring-framework/reference/testing/webtestclient.html) |
 
 ## 2. 폴더 구조와 담당 영역
 
-```
-tungtungball/                 이 저장소
-└── docs/                     기존 문서 그대로
-    (프론트엔드·백엔드 폴더를 이 저장소의 어디에 둘지: 미정)
+```text
+tungtungball/                         문서 저장소
+├── docs/                             PRD·스택·초기화 계획·팀 기록
+├── logs/daily/                       개인 일지
+├── CLAUDE.md                         공통 지침 수정안
+└── .claude/rules/                    역할별 규칙 수정안
 
-healthmith-frontend/          프론트엔드 실행 검증에 쓴 로컬 작업 폴더(이 저장소 밖)
-└── package.json              이번 기록의 근거. 나머지 파일 구성은 기록 미제공
+tungtungball-dev/                     별도 실행 저장소
+├── .github/workflows/frontend.yml    프론트 CI
+├── healthmith-frontend/
+│   ├── src/app/                      시작·backend-connection 화면
+│   ├── src/components/ui/            기본 버튼
+│   ├── src/lib/                      UI 유틸리티
+│   ├── tests/unit/                   Vitest 2개
+│   ├── tests/e2e/                    기본 화면 스모크, 2기기 설정
+│   ├── package.json·pnpm-lock.yaml
+│   └── docs/setup-log.md             기존 Windows 실행 기록
+└── healthmith-backend/
+    ├── src/main/java/.../            시작점·HealthController·SecurityConfig
+    ├── src/main/resources/           application.properties
+    ├── src/test/java/.../            contextLoads·HealthSmokeTest
+    ├── build.gradle·gradlew          JDK 21·Gradle wrapper
+    └── README.md                     Mac 스모크 실행 기록
 ```
 
-| 역할 | 맡는 영역 (폴더·파일) | 만드는 것 |
+두 저장소의 로컬 배치 관계는 고정하지 않는다. 위 구조는 각 저장소 루트 기준이며 코드를 문서 저장소로 옮기는 계획이 아니다.
+
+| 역할 | 맡는 영역 (실행 저장소 기준) | 현재 뼈대 |
 | --- | --- | --- |
-| 공유 기반 | 루트 설정, 의존성 파일, `.gitignore`, README의 설치·실행 공통 절 | 공유 뼈대 (영역 폴더는 비워 둠) |
-| 서버 | 초기화 때 경로 확정 | Spring Boot·WebFlux 서버 시작 지점, 상태 확인 주소(예: `/health`) |
-| 화면 | `healthmith-frontend/` (이 저장소로 옮길 경로는 미정) | Next.js 화면. `dev`·`build`·`start` 스크립트가 등록되어 있다(포트 3000). 백엔드 API 주소 설정은 기록 미제공 |
-| 테스트·실행 | 프론트: `healthmith-frontend/` / 백엔드: 초기화 때 경로 확정 | 프론트: Vitest(`test:unit`)·Playwright(`test:e2e`) 스크립트가 등록되어 있다. 테스트 파일과 설정을 작성했는지는 기록 미제공. 백엔드 JUnit 5·Reactor Test·WebTestClient는 기록 미제공 |
-| 정리 담당 | `docs/`, PR 병합 | 문서, 병합 순서 관리 |
+| 공유 기반 | 루트 설정·ignore·공통 README, 각 프로젝트 의존성·lockfile·빌드·테스트 설정 | 기존 설정 유지, 실제 실행 방법 기록 |
+| 서버 | `healthmith-backend/src/main/` | WebFlux 시작점, 인증 없는 GET /health |
+| 화면 | `healthmith-frontend/src/app/`, `src/components/`, `src/lib/` | 기본 화면, 서버 측 health 연결 확인 |
+| 테스트·실행 | `healthmith-frontend/tests/`, `healthmith-backend/src/test/` | 프론트 단위·기본 화면 E2E, 실제 서버 health 스모크 |
+| 정리 담당 | 문서 저장소의 문서 지도·초기화 계획 5·6절·PR 취합 | 각자의 실제 기록 취합 |
 
 ## 3. 설치와 실행 방법 (Mac)
 
-> 설치·초기화 명령은 **공식 문서에서 확인한 것을 직접 실행한 것**만 적습니다.
+아래 위치는 모두 실행 저장소 기준이다. 최초 설치·생성 기록, 이미 정의된 재현 명령, 실제 확인 결과를 나눠 읽는다. 버전·환경을 확인한 뒤 학생이 설치하며 생성기를 다시 실행하지 않는다.
 
-| 단계 | 명령 | 실행 위치 | 근거 공식 문서 (주소·절) | 직접 실행한 사람 |
-| --- | --- | --- | --- | --- |
-| Node.js·pnpm 준비 (프론트) | 설치 명령은 미제공. 요구 버전은 Node.js `24.x`, pnpm `11.25.0` | — | 기록 미제공 | 미제공 |
-| JDK·Gradle Wrapper 준비 (백엔드) | 기록 미제공 | 기록 미제공 | 기록 미제공 | 기록 미제공 |
-| 프로젝트 초기화 (프론트) | 초기화에 쓴 명령은 미제공 | — | 기록 미제공 | 미제공 |
-| 의존성 설치 (프론트) | 미제공 | `healthmith-frontend/` | 기록 미제공 | 미제공 |
-| 프로젝트 초기화 (백엔드) | 기록 미제공 | 기록 미제공 | 기록 미제공 | 기록 미제공 |
-| 실행: 개발 | `pnpm dev` (`next dev --port 3000`) | `healthmith-frontend/` | 기록 미제공 | 미제공 |
-| 실행: 빌드 | `pnpm build` (`next build`) | `healthmith-frontend/` | 기록 미제공 | 미제공 |
-| 실행: 운영 | `pnpm start` (`next start --port 3000`, 빌드 후 실행) | `healthmith-frontend/` | 기록 미제공 | 미제공 |
-| 테스트: 단위 | `pnpm test:unit` (`vitest run`) | `healthmith-frontend/` | 기록 미제공 | 미제공 |
-| 테스트: E2E | `pnpm test:e2e` (`playwright test`) | `healthmith-frontend/` | 기록 미제공 | 미제공 |
-| 린트 | `pnpm lint` (`eslint .`). Next.js 16.4.3 문서의 ESLint 안내와 맞는지는 기록 미제공 | `healthmith-frontend/` | 기록 미제공 | 미제공 |
-| 타입 검사 | `pnpm typecheck` (`next typegen && tsc --noEmit`) | `healthmith-frontend/` | 기록 미제공 | 미제공 |
-| 포맷 | package.json에 포맷 스크립트가 없다 | — | — | — |
-| 백엔드 실행·테스트 | 기록 미제공 | 기록 미제공 | 기록 미제공 | 기록 미제공 |
+| 단계 | 명령·안내 | 실행 위치 | 근거와 실제 기록 |
+| --- | --- | --- | --- |
+| Node·pnpm 준비 | Node 24.x·pnpm 11.25.0을 맞춘다. 이 Mac에서 새로 설치하지 않았다 | — | [Node 설치](https://nodejs.org/en/download), [pnpm 설치](https://pnpm.io/installation). 기존 Windows의 설치 명령은 초기화 기록에 있음 |
+| 프론트 최초 생성 | create-next-app 16.4.3으로 이미 생성됨. 다시 실행하지 않는다 | 실행 저장소 루트 | [기존 명령·결과](https://github.com/TungTungBall/tungtungball-dev/blob/b030df9/healthmith-frontend/docs/setup-log.md#실행한-초기화설치-명령과-결과). 학생 직접 생성 기록은 미제공 |
+| 프론트 의존성 복원 | `pnpm install --frozen-lockfile` | `healthmith-frontend/` | [pnpm — frozen-lockfile](https://pnpm.io/cli/install#--frozen-lockfile). 기존 Windows·Linux CI 성공. 이번 Mac 재설치는 하지 않음 |
+| 프론트 개발 | `pnpm dev` | 같은 폴더 | [Next CLI — dev](https://nextjs.org/docs/app/api-reference/cli/next#next-dev-options). 기존 Windows 성공, 포트 3000 |
+| 프론트 빌드·운영 | `pnpm build`, 이후 `pnpm start` | 같은 폴더 | [Next CLI — build, start](https://nextjs.org/docs/app/api-reference/cli/next). 기존 Windows·Linux CI 빌드/E2E 서버 시작 성공 |
+| 단위 테스트 | `pnpm test:unit` | 같은 폴더 | [Vitest — Writing Tests](https://vitest.dev/guide/). 기존 Windows 2개·Linux CI 성공 |
+| Chromium 준비 | `pnpm exec playwright install chromium` | 같은 폴더 | [Playwright — Browsers](https://playwright.dev/docs/browsers). 기존 Windows 설치, CI는 `--with-deps chromium` 사용 |
+| E2E | `pnpm build`, 이후 `pnpm test:e2e` | 같은 폴더 | [Web server](https://playwright.dev/docs/test-webserver). 기존 데스크톱·모바일 에뮬레이션 2개 통과. 3000을 다른 서버가 쓰고 있으면 실패하도록 구성됨 |
+| 린트·타입 | `pnpm lint`, `pnpm typecheck` | 같은 폴더 | [Next CLI — typegen](https://nextjs.org/docs/app/api-reference/cli/next#next-typegen-options), [ESLint CLI](https://eslint.org/docs/latest/use/command-line-interface). 기존 Windows·Linux CI 성공 |
+| JDK·wrapper 준비 | JDK 21, 저장소 `gradlew` 사용 | `healthmith-backend/` | [Boot 요구사항](https://docs.spring.io/spring-boot/system-requirements.html), [Wrapper 사용](https://docs.gradle.org/current/userguide/gradle_wrapper.html#sec:using_wrapper). 이 Mac은 기존 JDK 21.0.11 사용 |
+| 백엔드 최초 생성 | 기존 프로젝트 사용. 최초 생성 명령·학생 직접 기록은 미제공 | 실행 저장소 루트 | 현재 build.gradle·wrapper·시작점이 존재함을 확인. 생성 명령은 추정하지 않음 |
+| 백엔드 실행 | `./gradlew bootRun --no-daemon --console=plain` | `healthmith-backend/` | [Boot — Running your Application](https://docs.spring.io/spring-boot/gradle-plugin/running.html). 이 Mac에서 서버 시작·health 응답 확인 후 종료 |
+| 백엔드 전체 테스트 | `./gradlew test --no-daemon --console=plain` | 같은 폴더 | [Boot 테스트](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html). 이 Mac 2개 통과, 0실패 |
+| 백엔드 스모크 | `./gradlew test --tests 'tungtungball.healthmithbackend.HealthSmokeTest' --no-daemon --console=plain` | 같은 폴더 | 실제 서버·보안 필터를 거쳐 HTTP 200·JSON·UP 확인. 이 Mac 1개 통과 |
+| 백엔드 의존성 대조 | `./gradlew dependencies --configuration testRuntimeClasspath --no-daemon --console=plain` | 같은 폴더 | [Gradle 의존성 조회](https://docs.gradle.org/current/userguide/viewing_debugging_dependencies.html). 실제 JUnit·Reactor·WebTestClient 버전 확인 |
+| 포맷 | 전용 포맷 스크립트·백엔드 린트 태스크는 구성되지 않음 | — | `pnpm lint`를 포맷 검사 전체 통과로 적지 않음 |
 
-- 서버 포트: 프론트엔드는 개발·운영 모두 **3000**이다(scripts의 `--port 3000`). 백엔드 포트의 확정값은 기록 미제공이다. **5000은 쓰지 않는다**(Mac AirPlay가 사용).
-- 필요한 환경변수 이름 (값은 쓰지 않음): 기록 미제공. package.json으로는 확인할 수 없다.
-- 성공 기준 (무엇을 실행하면 무엇이 보이면 성공인가):
-  - 프론트엔드: `pnpm dev`나 `pnpm build` 후 `pnpm start`를 실행하면 `http://localhost:3000`이 열린다. `lint`·`typecheck`·`test:unit`·`test:e2e`는 오류 없이 끝난다.
-  - 실행 검증은 사용자 확인에 따라 완료로 기록한다. 명령별 로그는 미제공이며 이번 문서 갱신에서 재실행하지 않았다.
-  - 백엔드: 사용자 확인에 따라 검증 완료. 구체적인 실행 명령·응답·로그는 기록 미제공.
+- 포트: 프론트 **3000**, 백엔드 기본 **8080**. **5000은 쓰지 않는다**. health 스모크는 임의 포트를 사용하므로 실행 중인 개발 서버를 대체하지 않는다.
+- 현재 환경변수 이름: `BACKEND_API_URL`(Next.js 서버 전용·선택). 미설정이면 코드의 로컬 백엔드 기본 주소를 사용한다. Gemini·Supabase·JWT·CORS 변수는 현재 뼈대에 없으므로 새 이름을 만들지 않는다.
+- 성공 기준: 시작 화면에 `헬스미스`·기본 문구·비활성 `준비 완료` 버튼이 보인다. 백엔드는 인증 없이 GET /health → HTTP 200과 JSON `status: UP`이다. 연결 화면은 이 조건을 만족할 때 `연결 성공`을 표시하도록 구현돼 있다.
+- **검증 근거**: [프론트 기존 Windows 기록](https://github.com/TungTungBall/tungtungball-dev/blob/b030df9/healthmith-frontend/docs/setup-log.md), [프론트 Linux CI](https://github.com/TungTungBall/tungtungball-dev/actions/runs/40462160976), [백엔드 Mac 기록](https://github.com/TungTungBall/tungtungball-dev/blob/b030df9/healthmith-backend/README.md#실행-확인). CI의 대상 커밋은 ef19287이며 현재 b030df9와 프론트 폴더의 Git tree가 같다. 최신 전체 커밋의 CI 성공이라고 확대하지 않는다.
+- 이번 추가 실행은 Mac의 bootRun·health 요청·의존성 조회다. 백엔드 테스트는 같은 코드에 대해 앞서 수행한 실제 결과를 연결했다. 프론트 Mac 재설치·브라우저 실행, 실제 Spring과 화면의 통합, 팀원별 기기 실행은 이번에 수행하지 않았다.
+- 기본 HTTP Basic 보안 설정과 공개 health만 있다. Supabase JWT·RLS, Gemini·DTO 검증, 브라우저 CORS와 원격 호스팅의 실행 성공은 이 결과로 확인되지 않는다.
 
 ## 4. 이번에 하는 것과 하지 않는 것
 
-| 이번에 한다 | 이번에 하지 않는다 |
+| 이번에 한다·이미 있는 뼈대 | 이번에 하지 않는다 |
 | --- | --- |
-| 폴더·의존성·실행 설정 | PRD의 실제 업무 기능 |
-| 기본 화면(또는 시작 화면) | 등록·검색 등 기능 화면 |
-| 서버 시작 지점 | 실제 데이터 처리 |
-| 실행·테스트 방법 | 기능별 테스트 |
-| 프론트엔드 의존성에 이미 등록된 Playwright·shadcn의 버전 기록 | shadcn 컴포넌트로 실제 UI 구성, Playwright E2E 시나리오 작성. 패키지가 등록되어 있다고 해서 완료로 보지 않는다 |
+| 두 저장소의 실제 위치·의존성·명령·실행 결과 연결 | 프로젝트 재생성·코드 저장소를 문서 저장소로 이동 |
+| 기본 화면·shadcn 버튼·health 연결 확인 화면의 현재 상태 기록 | 사전조사·게임·카메라·설문 등 실제 제품 기능 추가 |
+| 서버 시작점·공개 health·기존 보안 설정 확인 | 인증·DB·Gemini·배포까지 구현됐다고 기록 |
+| 기존 Vitest·Playwright와 백엔드 스모크 결과 연결 | 기존 인수 조건 수정·기능별 검사 작성 |
+| 공통 Claude 지침과 개인의 실제 판단 기록 | 팀원 5명의 검토·Mac 실행·Approve 대리 작성 |
 
 ## 5. 계획 수정 요청 (정리 담당이 적음)
 
@@ -125,8 +136,12 @@ healthmith-frontend/          프론트엔드 실행 검증에 쓴 로컬 작업
 
 ## 7. 계획과 실제의 차이
 
-| 계획 | 실제 | 이유 |
+| 계획·이전 기록 | 실제 확인한 내용 | 처리 |
 | --- | --- | --- |
-| 설치·초기화·실행 전 상태로 서술 | 계획 승인 및 검증 완료(사용자 확인) | 기존 문서의 시점 표현을 현재 상태에 맞게 정정 |
-| 프론트엔드 버전과 실행 명령 확인 예정 | 1·3절에 package.json 선언값과 스크립트 기록 | 검증·확정된 작업 폴더의 package.json을 근거로 반영 |
-| Playwright·shadcn 후속 설치 예정 | 이미 의존성에 등록됨 | 패키지 등록과 기능 구현은 구분하며, 기능 구현 범위는 확대하지 않음 |
+| 계획 승인·검증 완료라는 사용자 확인만 기록 | 실행 저장소·파일·기존 Windows 로그·Linux CI·Mac 백엔드 결과를 연결 | 승인 상태를 유지하고 근거를 보완. 5·6절은 기존 내용 보존 |
+| 코드의 최종 위치 미정, 문서 저장소 밖 임시 작업 폴더로 표현 | 별도 저장소 tungtungball-dev에 healthmith-frontend·healthmith-backend가 있음 | 2절과 공통 실행 안내에 실제 위치 기록 |
+| 백엔드 버전·경로·명령 기록 미제공 | JDK 21·Boot 4.1.2·WebFlux 7.0.10·Gradle 9.8.2, bootRun·test·GET /health 확인 | 1·3절에 선언과 실제 결과 연결 |
+| Playwright·shadcn은 패키지 등록만 확인 | 설정·테스트·버튼·테마가 존재하고 프론트 CI도 성공 | 실제 구현된 기본 뼈대를 기록. 제품 기능 완료로 확대하지 않음 |
+| STACK의 백엔드 테스트 표기는 JUnit 5 | 실제 testRuntimeClasspath는 Jupiter·Platform 6.0.3 | 기술 문서를 임의로 바꾸거나 의존성을 내리지 않음. 버전 표기 정합성은 팀 검토 항목 |
+| 기술 선택에 Gemini·Supabase·JWT·CORS·배포가 포함됨 | 현재 코드는 health와 서버 측 연결 확인까지 | 선택한 기술과 이번 구현 범위를 구분. 제품 연동은 후속 이슈 |
+| 초기 지침은 실행·테스트 전체를 미구성으로 안내 | 코드 저장소에 앱·검사·프론트 CI가 있음 | 두 저장소의 실제 명령으로 수정하며 전원 지침 검토는 별도 |
