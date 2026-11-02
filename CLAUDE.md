@@ -49,6 +49,16 @@
 
 문서가 충돌하면 파일·절, 차이, 영향받는 US를 기록한다. 답이 필요한 작업만 보류하고 독립적인 작업을 계속한다. 번호·상태·수치·담당자·합의를 만들어 빈칸을 채우지 않는다.
 
+## 프로젝트 문서
+
+3주차에 팀이 약속한 문서다. 아래 `@` 경로는 문서 저장소 기준이며, 실행 저장소의 사본에서는 [문서 저장소](https://github.com/TungTungBall/tungtungball/tree/main/docs)의 같은 파일을 읽는다.
+
+- 코딩 스타일: @docs/CODE-STYLE.md
+- 데이터 구조: @docs/DATA-MODEL.md
+- UI 디자인 방향: @docs/DESIGN.md
+- API 약속: @docs/API.md
+- 첫 기능: @docs/decisions/first-feature.md
+
 ## 바꾸기 전에 확인할 경계
 
 - 인수 조건은 사람이 작성·확인한다. AI가 문장·체크 표시를 대신 바꾸지 않는다. 수정 요청에는 현재 조건·미확정·근거를 읽고 사람이 결정할 질문을 정리한다.
