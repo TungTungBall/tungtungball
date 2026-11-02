@@ -93,18 +93,19 @@ LLM으로 맞춤 운동 커리큘럼과 운동 안내를 만들고, 카메라로
 | 2-1 | [스토리 이슈 양식](.github/ISSUE_TEMPLATE/user-story.md), [버그 이슈 양식](.github/ISSUE_TEMPLATE/bug.md) | 작업 시작 조건과 조건별 입력·기대·실제 결과 | 작성됨 |
 | 2-1 | [기술 스택 준비표](docs/decisions/stack-inputs.md) | 개인 경험 5행, 서비스 조건·제약·확인 질문 | 작성됨 — 개발 기간·설치·외부 서비스 미정 |
 | 참고 | [기술 스택 문서](docs/STACK.md) | Next.js 프론트엔드·Spring WebFlux 백엔드 구성과 선택 이유 | 2026-10-27 변경 — 버전·무료 서버 호스팅 확인 필요 |
-| 2-2 | [PRD](docs/PRD.md) | 제품 범위·기술 결정·기존 요구사항 연결 | 작성됨 — PR #20 병합 |
+| 2-2 | [PRD](docs/PRD.md) | 제품 범위·기술 결정·기존 요구사항 연결 | v0.2 PM 정리안 — US-01 착수 기준·문서 차이 반영 |
 | 2-2 | [초기화 계획·실행 확인](docs/SETUP-PLAN.md) | 실행 저장소·버전·명령·검증 결과·개인별 기록 | 계획 승인됨 — 실행 확인 1/5 취합 중 |
 | 2-2 | [Claude 팀 지침](CLAUDE.md) | 저장소 구분·실행 방법·공통 작업 경계 | 수정안 — 전원 검토 대기 |
 | 2-2 | [역할별 규칙](.claude/rules/) | 공유 기반·서버·화면·테스트·문서 규칙 5개 | 수정안 — 두 저장소에 같은 내용 배치 |
-| 3-1 | [PRD 검토 기록](docs/decisions/prd-review.md) | 문서 대조 결과와 검토 1·2번의 PM 판단 | PM 결정 반영 — 나머지 팀 검토 대기 |
+| 3-1 | [PRD 검토 기록](docs/decisions/prd-review.md) | 문서 대조 결과와 PM 범위·위임 정리 근거 | 3·4번 문서 차이 정리 — 실제 기술·후속 기능 검증 전 |
 | 3-1 | [데이터 구조](docs/DATA-MODEL.md) | US-01 모델·PostgreSQL 저장·권한 설계·가상 시드 | PR #33 병합 — 기술 초안, 실제 DB 검증 전 |
 | 3-1 | [API 약속](docs/API.md) | US-01 입력 검사·저장·생성 요청 준비 계약 | 계약 초안 — 서버·화면 검토 대기 |
 | 3-1 | [디자인 방향](docs/DESIGN.md) | 모바일 V2 토큰·화면 목록·상태 표시안 | PR #31 병합 — 팀 채택·구현 검증 전 |
-| 3-1 | [첫 기능](docs/decisions/first-feature.md), [PM 확인표](docs/decisions/first-feature.md#5-pm이-구현-전에-확인할-것) | US-01 범위·정책·원문 조건, 검토 항목·착수 순서·PR 확인 | PM 준비 작성됨 — 담당자 회신·구현·실행 전 |
+| 3-1 | [첫 기능](docs/decisions/first-feature.md), [PM 확인표](docs/decisions/first-feature.md#5-pm이-구현-전에-확인할-것) | US-01 범위·정책·원문 조건, 검토 항목·착수 순서·PR 확인 | PM 진행 기준·실행 이슈 등록 — 실제 새 기능 전 |
 | 3-1 | [네 역할 모의 검토](docs/decisions/us01-role-review.md) | 테크 리드·서버·화면·테스트 관점 검토와 실제 기존 검사 | 모의 검토 작성됨 — 실제 팀원 승인과 구분 |
-| 3-1 | [US-01 구현 계획](docs/decisions/us01-implementation-plan.md), [테스트 시나리오](docs/decisions/us01-test-scenarios.md) | 수정 파일·의존 작업·PR 순서, 입력·기대 응답·저장 여부 | 초안 작성됨 — 새 기능 시나리오 미실행 |
-| 3-1 | [MCP 검토·기록](docs/decisions/mcp-use.md) | 이번 첫 기능의 추가 MCP 미사용 이유와 개인별 자료 상태 | 모의 제안 — 팀의 실제 선택 전 |
+| 3-1 | [US-01 구현 계획](docs/decisions/us01-implementation-plan.md), [테스트 시나리오](docs/decisions/us01-test-scenarios.md) | 수정 파일·의존 작업·PR 순서, 입력·기대 응답·저장 여부 | PM 진행 요청·실행 #15~18 연결 — 새 기능 시나리오 미실행 |
+| 3-1 | [MCP 검토·기록](docs/decisions/mcp-use.md) | 이번 첫 기능의 추가 MCP 미사용 이유와 개인별 자료 상태 | 이번 US-01 진행안에서 추가 연결 없음 |
+| 3-1 | [PM 오늘 결과 취합](docs/decisions/first-feature.md#6-pm의-오늘-결과-취합) | 실행 이슈·문서 정리·본인 기존 검사와 미실행 구분 | 기록됨 — 새 기능·5명 실행 완료와 구분 |
 | 매일 | [이형민 2026-11-02 기록](logs/daily/2026-11-02-이형민.md) | PM의 PRD 검토·첫 기능 결정·계약 초안·확인 기록 | 작성됨 — 담당자 검토 대기 |
 | 매일 | [이형민 2026-10-27 기록](logs/daily/2026-10-27-이형민.md) | 초기화·스모크·지침·개인 판단 기록 | 작성됨 |
 | 매일 | [양정우 2026-10-26 기록](logs/daily/2026-10-26-양정우.md) | 이번 작업 근거와 확인할 내용 | 작업 근거 초안 — 본인 회고 확인 필요 |

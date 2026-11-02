@@ -1,10 +1,25 @@
-# US-01 구현 계획 초안
+# US-01 구현 계획
 
 - 작성일: 2026-11-02
-- 상태: 네 역할을 가정해 작성한 구현안. 실제 팀 계획 확인·구현·검증·승인은 아직 기록하지 않았다.
+- 상태: 네 역할의 모의 검토를 바탕으로 PM의 착수 요청을 반영했다. 실행 이슈는 등록했으며 실제 기능 구현·검증·팀원 승인은 별도다.
 - 범위와 정책: [첫 기능](first-feature.md)의 PM 결정과 1절을 따른다.
 - 검토 근거·실제 기존 검사: [모의 검토](us01-role-review.md).
 - 기능별 확인 방법: [모의 테스트 시나리오](us01-test-scenarios.md).
+
+## PM 진행 범위
+
+2026-11-02 PM이 구현 계획 확인·착수, PRD 미결정 정리, 실제 결과 취합을 요청했다. 기존 코드·계약과 모의 검토를 대조해 아래 범위의 준비·구현 작업을 실행 이슈로 연결했다. 실제 담당자 이름을 만들지 않고 관리 계정은 somonox로 두었다.
+
+| 실행 작업 | 담당 역할·관리 계정 | 선행 조건 | 지금 진행할 수 있는 범위 |
+| --- | --- | --- | --- |
+| [실행 #15 — 공유 인증·DB·세션](https://github.com/TungTungBall/tungtungball-dev/issues/15) | 테크 리드 / somonox 관리 | 실제 외부 연동에는 Supabase 프로젝트·서명/issuer·테스트 계정·로컬 비밀 설정 필요 | 기존 설정을 재사용한 코드·SQL·검사 초안 준비. 값 미제공을 설치·연동 완료로 바꾸지 않음 |
+| [실행 #16 — 저장 API](https://github.com/TungTungBall/tungtungball-dev/issues/16) | 개발자1 / somonox 관리 | 실제 JWT·DB 연결은 #15 필요 | DTO·업무 검사·외부 응답 대역 연동을 먼저 준비. 실제 연결은 #15 결과 확인 후 |
+| [실행 #17 — 사전조사 화면](https://github.com/TungTungBall/tungtungball-dev/issues/17) | 개발자2 / somonox 관리 | 실제 세션은 #15, 실제 제출은 #16 필요 | 입력·검사·상태 표시·응답 검사부터 구현. 임시 응답의 위치와 실제 연결을 구분 |
+| [실행 #18 — 기능 테스트](https://github.com/TungTungBall/tungtungball-dev/issues/18) | 테스트 담당 / somonox 관리 | 실제 통합은 #15·16·17 필요 | 22개 시나리오의 순수 검사·실패 테스트부터 준비. 테스트 설정 오류와 기능 부재의 실패를 구분 |
+
+이번 진행안은 서버 전용 세션·전달 함수를 거쳐 Spring 업무 API를 호출하고, 사전조사 부위는 현재 계약의 상체·하체·허리를 사용한다. 추가 프로젝트 MCP는 연결하지 않는다. 기존 범위를 유지한 선택이며 실제 팀원 배정·회신·Approve를 대신하지 않는다.
+
+입력·응답 검사와 코드·SQL 준비는 실제 계정 정보 수신과 나눠 진행한다. 외부 연결을 끝내려면 실제 프로젝트 설정이 필요하다. 테스트 담당이 기대 결과를 확인하고 실패 테스트를 작성한 뒤 관련 기능 구현을 진행한다. 기존 기반의 실제 결과와 아직 없는 기능은 [오늘 결과 취합](first-feature.md#6-pm의-오늘-결과-취합)에서 확인한다.
 
 ## 현재 있는 것과 만들 것
 
@@ -53,7 +68,7 @@
 
 ## 3. 개발자2 — 화면
 
-화면 제안은 브라우저 → 서버 전용 Server Function → Spring POST → Supabase 저장 흐름이다. Server Function은 인증된 세션 확인·전달·응답 검사만 맡고, DB 저장·최종 입력/소유권 검사는 Spring이 맡는다. [Next.js Server Function 문서](https://nextjs.org/docs/app/api-reference/directives/use-server)의 인증·권한 확인 원칙을 따른다.
+이번 화면의 진행안은 브라우저 → 서버 전용 Server Function → Spring POST → Supabase 저장 흐름이다. Server Function은 인증된 세션 확인·전달·응답 검사만 맡고, DB 저장·최종 입력/소유권 검사는 Spring이 맡는다. [Next.js Server Function 문서](https://nextjs.org/docs/app/api-reference/directives/use-server)의 인증·권한 확인 원칙을 따른다.
 
 아래 경로는 healthmith-frontend/ 기준이다.
 
@@ -95,7 +110,7 @@ Server Function 전달안은 브라우저 직접 Spring 호출의 CORS 검증을
 
 ## 순서와 PR 단위
 
-1. 계약 사용 커밋과 이 계획의 제안을 확인한다. 현재 역할 이름만 있는 상태이므로 실제 담당자는 별도 배정한다.
+1. 기본 계약은 문서 main b54f09a의 API·데이터다. 보완 PR #36과 이 계획의 사용 커밋은 각 실행 이슈에 고정한다. 관리 계정은 somonox이며 실제 팀원 배정은 별도로 기록한다.
 2. 공유 인증·SQL 준비와 테스트 초안을 각각 준비한다. 순수 입력·응답 검사는 외부 계정 준비와 나눠 진행할 수 있다.
 3. 서버 구현 PR과 테스트 PR을 함께 대조하고, 검사한 각 커밋과 실행 조합을 기록한다. 공유 설정·테스트·서버 파일을 한 구현 PR에 섞지 않는다.
 4. 화면은 입력·검사·상태 표시를 먼저 만들 수 있다. 임시 응답 사용 위치를 first-feature.md에 기록한다. 세션·서버가 준비되면 실제 경로로 연결한다.

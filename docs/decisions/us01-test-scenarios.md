@@ -4,6 +4,7 @@
 - 상태: 테스트 담당 역할을 가정해 작성한 **미실행 초안**. 실제 팀원 작성·검토·테스트 통과 기록으로 세지 않는다.
 - 기준: [첫 기능의 원문 조건·PM 정책](first-feature.md), [API](../API.md), [데이터](../DATA-MODEL.md). [API PR #36 · 25c8950](https://github.com/TungTungBall/tungtungball/blob/25c89508dfa449791b1a4c63cd3de2cdcc767346/docs/API.md)의 보완안도 대조했다.
 - `사례 01` 등의 번호는 이 문서의 시나리오 구분이다. 새 인수 조건·F·US 번호가 아니다.
+- 실행 작업: [실행 저장소 #18](https://github.com/TungTungBall/tungtungball-dev/issues/18). 시나리오 초안을 실제 테스트로 옮기는 작업을 등록했으며 아래 실제 결과는 아직 미실행이다.
 
 ## 공통 전제와 입력
 
