@@ -78,13 +78,13 @@ CODE-STYLE 점검에서 나온 질문을 팀이 정한 결과다.
 
 | # | 질문 | 결정 | 반영한 곳 |
 | --- | --- | --- | --- |
-| 1 | 구현 PR에 그 기능의 테스트를 넣어도 되나 | 아래 '확인 명령' C1의 결과가 비어 있다. 나머지는 PR 리뷰에서 확인 |
-| 2 | 백엔드 `config/`와 `application*.properties`는 누가 맡나 | `healthmith-frontend/`에서 `pnpm lint && pnpm typecheck && pnpm test:unit`, `healthmith-backend/`에서 `./gradlew test`를 실행하고 실제 결과를 PR '확인 결과'에 적는다. 프론트는 CI `Frontend checks`가 같은 검사를 한다. 서식은 명령으로 잡히지 않으므로 PR 리뷰에서 확인 |
-| 3 | shadcn 컴포넌트는 누가 추가하나 | C3의 결과가 비어 있다. 파일 위치는 C4로 보고, 재사용 여부·shadcn 여부는 PR 리뷰에서 확인 |
-| 4 | 루트 패키지의 `HealthSmokeTest` | C4의 변경 파일이 작성자의 담당 폴더 안에 있다. 벗어나면 리뷰어가 Approve하지 않는다 |
-| 5 | 역할 이름과 표에 없는 경로 | C5의 결과가 비어 있다. `unknown` 좁히기, `record`·`@Valid`는 PR 리뷰에서 확인 |
-| 6 | 인수 조건 번호 | C6의 결과가 비어 있다(공통 기반 PR 전까지는 `page.tsx` 한 줄만 나온다). 변수 이름 기록은 PR 리뷰에서 확인 |
-| 7 | 모듈 상수의 범위 | C7로 새 테스트 이름을 모두 보고, 각각 `US-xx`+라벨, 대상 이름, `smoke` 중 하나인지 PR 리뷰에서 확인 |
-| 8 | (합류) API·DB의 `snake_case` JSON 키와 1번 `camelCase`의 충돌 | 모든 PR에서 C8의 첫 명령 결과가 있으면 리뷰어가 기대값 변경 여부와 근거 링크를 확인한다. C8의 두 번째 명령 결과가 비어 있다 |
+| 1 | 구현 PR에 그 기능의 테스트를 넣어도 되나 | 테스트는 테스트 담당만 쓴다. 구현 PR에 테스트 파일을 넣지 않는다 | 4번, `working-agreement.md` 브랜치 이름 절 |
+| 2 | 백엔드 `config/`와 `application*.properties`는 누가 맡나 | 테크 리드(공유 영역) | 담당 폴더 표, `.claude/rules/server.md` |
+| 3 | shadcn 컴포넌트는 누가 추가하나 | 개발자2가 요청하고 테크 리드가 `chore` PR로 추가 | 3번, 담당 폴더 표 |
+| 4 | 루트 패키지의 `HealthSmokeTest` | `smoke` 테스트는 루트 패키지에 둘 수 있다 | 7번 |
+| 5 | 역할 이름과 표에 없는 경로 | README의 '테크 리드'로 통일하고 역할 규칙 파일을 대응시킨다. 표에 없는 경로는 모두 공유 영역 | 4번, 담당 폴더 표 |
+| 6 | 인수 조건 번호 | 번호를 만들지 않고 `backlog.md`의 경로 라벨을 쓴다. US 없는 테스트는 대상 이름 | 7번 |
+| 7 | 모듈 상수의 범위 | 바뀌지 않는 문자열·숫자만 `UPPER_SNAKE_CASE`. Next.js 예약 export는 예외 | 1번 |
+| 8 | (합류) API·DB의 `snake_case` JSON 키와 1번 `camelCase`의 충돌 | JSON 키는 문서 그대로 `snake_case`. 백엔드는 Jackson 전역 설정, 프론트는 API 타입 키만 `snake_case` | 1번 |
 | 9 | (합류) 테이블·RLS SQL과 시드 위치 | 실행 저장소 루트 `supabase/migrations/`, `supabase/seed.sql` (Supabase CLI 기본 구조). 공유 영역 | 담당 폴더 표 |
 | 10 | (PR #34 리뷰) 표 안에 쓴 명령은 파이프를 이스케이프해야 해서 원문에서 정규식·파이프가 깨짐 | 명령을 표 밖 코드 블록(C1~C8)으로 옮기고, 위반 예시로 잡히는지 시험 | 규칙 표, 확인 명령 절 |
