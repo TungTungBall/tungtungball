@@ -66,8 +66,17 @@
 - LLM은 초안·안내·요약을 맡는다. 커리큘럼 확정·게임 시작은 사용자 확인, 횟수·단계 판정은 규칙을 따른다.
 - LLM 전송 금지는 해당 US, 서버 전송·저장 범위는 STACK.md 4절을 각각 확인한다. 서로 다른 금지 범위를 하나로 합치거나 확대하지 않는다.
 - 비밀 값·개인 경로는 공유하지 않는다. 환경변수는 이름과 공개 가능한 기본 동작만 기록한다. 개인 지침·로컬 권한 설정은 커밋하지 않는다.
-- 현재 health 연결은 Next.js 서버가 Spring 서버에 요청한다. JWT·Supabase·Gemini·브라우저 API 호출·CORS까지 구현됐다고 가정하지 않는다.
+- 실행 저장소 main에는 공통 기반이 있다: Supabase 사용자 JWT 검증, 엄격한 JSON·API.md 오류 형식, CORS, `survey_submissions` 테이블·RLS. 프론트 로그인 세션, 저장 API(#16)·사전조사 화면(#17), Gemini 호출은 아직 없다. 있는 것만 근거로 삼고 없는 기능을 가정하지 않는다.
+- 실제 Supabase 연결에는 `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` 환경변수가 필요하다. 값은 문서·대화·커밋에 넣지 않는다.
 - 계획 밖의 파일·명령, 다른 역할의 영역이나 공유 설정이 필요하면 이유와 범위를 알린다. 승인된 작업을 임의로 넓히지 않는다.
+
+## 3주차 팀 규칙
+
+- 기능은 [첫 기능](https://github.com/TungTungBall/tungtungball/blob/main/docs/decisions/first-feature.md)에 적은 범위만 구현한다. 범위에 없는 동작은 만들지 않고 질문으로 남긴다.
+- 영역 담당은 자기 영역 폴더의 파일만 만들고 고친다. 담당 폴더와 공유 파일은 [코딩 스타일](https://github.com/TungTungBall/tungtungball/blob/main/docs/CODE-STYLE.md) 4번과 담당 폴더 표를 따른다. 공유 파일이 필요하면 고치지 말고 알린다.
+- 테스트 파일과 기대값을 구현에 맞춰 바꾸지 않는다(코딩 스타일 8번). 바꿔야 할 것 같으면 멈추고 이유를 설명한다.
+- `.env` 같은 비밀 값 파일은 읽거나 대화에 붙이지 않는다. 필요한 환경변수는 이름만 다룬다.
+- MCP는 팀 결정으로 연결하지 않는다([MCP 사용 기록](https://github.com/TungTungBall/tungtungball/blob/main/docs/decisions/mcp-use.md)). 새 서버를 연결하거나 설치하지 않는다.
 
 ## 역할별 규칙
 
