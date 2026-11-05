@@ -2,7 +2,7 @@
 
 - 작성일: 2026-11-02
 - 범위: US-01 / F-01 — 입력 검사·저장·커리큘럼 생성 요청 준비.
-- 상태: PM이 범위·부위 충돌 정책을 확인했다. 아래 모델·필드·저장 방식은 개발자1이 검토할 계약 초안이다.
+- 상태: PM이 범위·부위 충돌 정책을 확인했다. 2026-11-05 개발자1이 실행 저장소 main의 SQL(#23, `supabase/migrations/`)과 저장 API(#16, PR #27)를 대조해 생성 값 책임·권한·부위 선택지를 맞췄다. 실제 Supabase 프로젝트의 사용자 A/B 권한 검증은 아직 없다.
 - 근거: [US-01 원문](requirements/backlog.md#us-01-사전조사-입력), [PM 결정](decisions/first-feature.md#pm이-확인한-결정), [STACK](STACK.md#데이터베이스).
 
 ## 모델과 필드
@@ -11,11 +11,11 @@
 
 | 모델 | 필드 | 타입 | 필수 | 설명 | 연결된 기능 ID |
 | --- | --- | --- | --- | --- | --- |
-| survey_submissions | id | UUID | 예 | 서버가 만든 제출 식별자. 요청 본문에서는 받지 않는다 | F-01 |
+| survey_submissions | id | UUID | 예 | DB 기본값(`gen_random_uuid()`)으로 만든 제출 식별자. API 요청 본문에서도, Data API INSERT에서도 지정하지 않는다 | F-01 |
 | survey_submissions | user_id | UUID | 예 | 검증한 Supabase JWT의 사용자 식별자. 요청 본문에서는 받지 않는다 | F-01 |
 | survey_submissions | answers | JSON 객체 | 예 | 아래 입력 구조. 유효한 제출 값을 저장한다 | F-01 |
 | survey_submissions | generation_request_status | 문자열 `prepared` | 예 | 입력이 저장되어 후속 생성 작업에서 참조할 수 있다는 내부 표시. LLM 호출·초안 생성 성공을 뜻하지 않는다 | F-01 |
-| survey_submissions | created_at | UTC 시각 | 예 | 서버가 기록하는 저장 시각. 예시는 ISO 8601로 표시한다 | F-01 |
+| survey_submissions | created_at | UTC 시각 | 예 | DB 기본값(`now()`)으로 기록하는 저장 시각. 지정하지 않는다. API는 UTC ISO 8601로 반환한다 | F-01 |
 
 API와 저장 데이터는 같은 필드 이름·값을 쓴다. `user_id`는 응답에도 내보내지 않고 서버에서 소유권 검사에 사용한다. 요청·응답 항목은 [API 계약](API.md#항목-1-사전조사-제출-f-01--us-01)을 따른다.
 
@@ -30,7 +30,9 @@ API와 저장 데이터는 같은 필드 이름·값을 쓴다. `user_id`는 응
 
 answers의 네 필드, physical_limitations의 `present`·`body_parts`, purpose의 `type`·`custom_text`는 모두 필수다. 객체는 null일 수 없고 정의하지 않은 추가 필드도 받지 않는다. 잘못된 입력은 API의 `INVALID_INPUT`으로 거절한다. 자유 입력 문장은 공백 검사 때만 앞뒤 공백을 제외하며, 유효한 원문은 저장·응답에서 바꾸지 않는다.
 
-부위의 기술 초안 값은 기존 US-02에 나온 `상체`, `하체`, `허리`로 맞췄다. 이는 실제 지원 운동·운동별 매핑의 확정이 아니다. 개발자1·2는 구현 전에 실제 사전조사 선택지가 이 목록과 맞는지 검토한다. 값을 바꾸면 API 예시와 시드도 함께 맞춘다.
+부위 값은 기존 US-02에 나온 `상체`, `하체`, `허리` 세 가지다. 이는 실제 지원 운동·운동별 매핑의 확정이 아니다.
+
+**사전조사 부위의 `기타` (2026-11-05 개발자1·2 결정): 제공하지 않는다.** 이유: ① US-02는 신체 제약 부위의 운동을 지원 목록에서 먼저 빼야 하는데, `기타`는 어떤 운동을 뺄지 정할 매핑이 없다. ② 자유 서술로 받으면 질환·부상 이력이 서버에 남고 LLM 전송 금지 범위가 넓어진다. ③ API·SQL(#23)·서버(#16)·화면(#17)이 이미 세 가지로 맞춰져 있다. 따라서 DESIGN M02 시안의 `기타`는 구현하지 않고, 운동 후 설문(US-07)의 통증 `기타`와는 별개로 유지한다. 실제 사용자 요구로 다시 필요해지면 US-02 부위 매핑과 함께 API·SQL·화면·테스트를 같이 바꾼다.
 
 ## 관계와 저장
 
@@ -42,15 +44,15 @@ answers의 네 필드, physical_limitations의 `present`·`body_parts`, purpose�
 
 ## PostgreSQL 저장 설계 (기술 초안)
 
-아래는 위 논리 모델을 Supabase PostgreSQL에 옮길 때의 설계안이다. 실제 테이블·마이그레이션·정책을 적용하거나 DB 연동을 검증한 결과는 아니다. 애플리케이션 구현과 SQL은 실행 저장소에서 관리한다.
+아래는 위 논리 모델과 실행 저장소의 마이그레이션 `supabase/migrations/20261103000000_create_survey_submissions.sql`·`20261103010000_restrict_survey_submission_columns.sql`(#23)을 대조한 결과다. SQL은 실행 저장소가 기준이며, 이 표와 다르면 SQL을 따르고 이 문서를 고친다. 실제 Supabase 프로젝트에서 사용자 A/B의 권한 검증은 아직 하지 않았다.
 
 | 컬럼 | PostgreSQL 타입 | 키·제약 | 값 생성 책임 |
 | --- | --- | --- | --- |
-| id | `uuid` | PRIMARY KEY, NOT NULL | 서버가 새 UUID 생성 |
-| user_id | `uuid` | NOT NULL, `auth.users(id)` 참조 제안 | 서버가 검증한 JWT의 사용자 ID 사용 |
+| id | `uuid` | PRIMARY KEY, NOT NULL, DEFAULT `gen_random_uuid()` | DB 기본값. 사용자(authenticated)에게 이 컬럼의 INSERT 권한이 없다 |
+| user_id | `uuid` | NOT NULL, `auth.users(id)` 참조 | 서버가 검증한 JWT의 사용자 ID를 넣고, RLS가 `auth.uid() = user_id`로 다시 확인 |
 | answers | `jsonb` | NOT NULL, 최상위 JSON 객체 | 서버가 아래 검사를 통과한 입력 저장 |
-| generation_request_status | `text` | NOT NULL, `prepared`만 허용하는 CHECK | 서버가 저장 시 지정 |
-| created_at | `timestamptz` | NOT NULL | 서버가 저장 시각 지정, API는 UTC ISO 8601로 직렬화 |
+| generation_request_status | `text` | NOT NULL, `prepared`만 허용하는 CHECK | 서버가 저장 시 `prepared`로 지정 |
+| created_at | `timestamptz` | NOT NULL, DEFAULT `now()` | DB 기본값. 사용자에게 이 컬럼의 INSERT 권한이 없다. API는 UTC ISO 8601로 직렬화 |
 
 `answers`를 JSONB로 묶는 이유는 사전조사 한 건을 하나의 입력 스냅샷으로 저장하고, 첫 기능에서 하위 항목별 조회·수정을 제공하지 않기 때문이다. 우선순위는 JSON 배열 순서로 표현한다. JSON 객체 키의 출력 순서나 공백까지 원본 요청과 같아야 한다는 뜻은 아니다. 자유 입력 문자열 내용은 앞뒤 공백을 포함해 보존한다.
 
@@ -88,8 +90,8 @@ RLS 활성화와 역할별 테이블 권한을 함께 설정해야 한다. 소�
 ### 저장 수명과 실패 처리
 
 1. JWT 확인 → 입력 구조·값 검사 → 부위 충돌 검사 순서로 처리한다.
-2. 유효한 입력과 서버 생성 필드를 한 행으로 INSERT한다. 입력 저장과 prepared 표시를 나눠 저장하지 않는다.
-3. 저장한 행을 확인한 뒤 API 계약의 HTTP 201 응답을 반환한다. user_id는 응답에서 제외한다.
+2. `user_id`·`answers`·`generation_request_status=prepared` 세 컬럼만 한 번에 INSERT한다(`Prefer: return=representation`). id·created_at은 DB 기본값이 채운다. 입력 저장과 prepared 표시를 나눠 저장하지 않는다.
+3. 돌려받은 한 행의 id·created_at이 있고 answers·prepared가 보낸 값과 같은지 확인한 뒤 HTTP 201을 반환한다. user_id는 Data API에 요청하지도, 응답에 넣지도 않는다(`select=id,answers,generation_request_status,created_at`).
 4. DB 저장 실패 시 SAVE_FAILED로 처리한다. 오류 메시지·로그에 토큰이나 사전조사 전체 내용을 그대로 남기지 않는다.
 
 저장은 성공했지만 응답이 유실된 경우 재전송으로 새 행이 생길 수 있다. 현재 계약에는 멱등성 키나 중복 병합이 없다. prepared 행의 자동 소비·재시도·상태 변경도 이번 기능에 포함하지 않는다. 보관 기간·사용자 삭제 요청·백업에서의 삭제 처리와 자유 입력 길이·요청 크기 제한은 아직 미정이며 운영 적용 전에 결정한다.
