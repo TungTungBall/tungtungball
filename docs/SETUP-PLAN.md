@@ -97,11 +97,11 @@ tungtungball-dev/                     별도 실행 저장소
 | 포맷 | 전용 포맷 스크립트·백엔드 린트 태스크는 구성되지 않음 | — | `pnpm lint`를 포맷 검사 전체 통과로 적지 않음 |
 
 - 포트: 프론트 **3000**, 백엔드 기본 **8080**. **5000은 쓰지 않는다**. health 스모크는 임의 포트를 사용하므로 실행 중인 개발 서버를 대체하지 않는다.
-- 현재 환경변수 이름: `BACKEND_API_URL`(Next.js 서버 전용·선택). 미설정이면 코드의 로컬 백엔드 기본 주소를 사용한다. Gemini·Supabase·JWT·CORS 변수는 현재 뼈대에 없으므로 새 이름을 만들지 않는다.
+- 현재 환경변수 이름(값은 문서·커밋에 넣지 않음): `BACKEND_API_URL`(Next.js 서버 전용·선택, 미설정이면 로컬 백엔드 기본 주소), `SUPABASE_URL`·`SUPABASE_PUBLISHABLE_KEY`(백엔드: Supabase Data API·JWT 검증. 미설정이면 서버는 뜨지만 모든 토큰 거절), `CORS_ALLOWED_ORIGINS`(백엔드, 쉼표 구분, 기본 `http://localhost:3000`). Gemini 변수는 아직 없다. 프론트 이름 목록은 `healthmith-frontend/.env.example`에 있다.
 - 성공 기준: 시작 화면에 `헬스미스`·기본 문구·비활성 `준비 완료` 버튼이 보인다. 백엔드는 인증 없이 GET /health → HTTP 200과 JSON `status: UP`이다. 연결 화면은 이 조건을 만족할 때 `연결 성공`을 표시하도록 구현돼 있다.
 - **검증 근거**: [추가 Mac 실행·실제 Spring 연결 기록](https://github.com/TungTungBall/tungtungball-dev/blob/f8212bec91073ac041b559307adef7e818f0fbb6/healthmith-frontend/docs/mac-verification-2026-10-27.md), [프론트 기존 Windows 기록](https://github.com/TungTungBall/tungtungball-dev/blob/b030df9/healthmith-frontend/docs/setup-log.md), [프론트 Linux CI](https://github.com/TungTungBall/tungtungball-dev/actions/runs/40515996494), [백엔드 Mac 기록](https://github.com/TungTungBall/tungtungball-dev/blob/b030df9/healthmith-backend/README.md#실행-확인). 실행 저장소 PR의 커밋 edb99b5에서 Linux CI도 성공했다. 기기별 직접 실행·팀원 검토·병합 상태는 각각 별도로 확인한다.
 - 이번 추가 실행은 Mac의 프론트 의존성 복원·린트·타입·단위 2개·빌드·Chromium 준비·E2E 2개와 실제 Next 개발 서버·Spring 서버 연결이다. 연결 성공·재확인·시작 화면 복귀·모바일 표시·서버 종료 후 실패 표시를 확인했다. 백엔드 테스트는 같은 코드에 대해 앞서 수행한 2개 통과 기록을 연결한다. 팀원별 별도 기기 실행을 대신하지 않는다.
-- 기본 HTTP Basic 보안 설정과 공개 health만 있다. Supabase JWT·RLS, Gemini·DTO 검증, 브라우저 CORS와 원격 호스팅의 실행 성공은 이 결과로 확인되지 않는다.
+- 보안 현황(2026-11-03, 실행 저장소 main): 공개 health, Supabase JWT 검증(#22), 계약 형식 401·CSRF 해제·CORS(#13), `survey_submissions` 테이블·RLS(#23)가 있다. 실제 Supabase 발급 토큰 검증은 정현태 Mac에서 1회 확인했다(토큰 없음 401, 있음 통과). Gemini·업무 DTO 검증·원격 호스팅과 다른 팀원의 실행은 확인되지 않았다.
 
 ## 4. 이번에 하는 것과 하지 않는 것
 

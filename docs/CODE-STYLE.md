@@ -88,3 +88,4 @@ CODE-STYLE 점검에서 나온 질문을 팀이 정한 결과다.
 | 8 | (합류) API·DB의 `snake_case` JSON 키와 1번 `camelCase`의 충돌 | JSON 키는 문서 그대로 `snake_case`. 백엔드는 Jackson 전역 설정, 프론트는 API 타입 키만 `snake_case` | 1번 |
 | 9 | (합류) 테이블·RLS SQL과 시드 위치 | 실행 저장소 루트 `supabase/migrations/`, `supabase/seed.sql` (Supabase CLI 기본 구조). 공유 영역 | 담당 폴더 표 |
 | 10 | (PR #34 리뷰) 표 안에 쓴 명령은 파이프를 이스케이프해야 해서 원문에서 정규식·파이프가 깨짐 | 명령을 표 밖 코드 블록(C1~C8)으로 옮기고, 위반 예시로 잡히는지 시험 | 규칙 표, 확인 명령 절 |
+| 11 | (실행 저장소 #21 머지) 구현 전 테스트가 main에 있어 `./gradlew test`가 실패함 | `Us01SurveySubmissionTest`만 #16 머지 전까지 한시 예외(실패 404 허용). **2026-11-05 종료:** #16(PR #27)·테스트 보완(PR #28) 조합에서 전체 통과를 확인하고 2번의 예외 문장을 지웠다 | 2번 |
