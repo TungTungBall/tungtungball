@@ -1,5 +1,7 @@
 # 헬스미스 기술 스택 결정
 
+> 2026-12-08 대조: 아래 초기 기준·체크 표시는 당시 기록으로 보존한다. 현재 구현 차이는 [제안서 v2 변경 요약](proposal/proposal-v2.md), 실행은 [RUNBOOK](RUNBOOK.md), 검증·미완료는 [검증 근거](performance/verification.md)를 따른다. 기존 인수 조건을 소급 완료 처리하지 않았다.
+
 ## 1. 결정 요약
 
 헬스미스는 **Next.js·TypeScript 프론트엔드와 Java·Spring Boot·Spring WebFlux 백엔드를 분리한 반응형 웹 애플리케이션**으로 개발한다.

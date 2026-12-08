@@ -1,139 +1,44 @@
 # 헬스미스
 
-운동을 어떻게 시작할지 막막한 입문자부터 운동을 즐기는 사람까지, 자신의 목적에 맞는 운동을 게임처럼 단계별로 수행하며 꾸준히 이어 갈 수 있도록 돕는 서비스입니다.
+운동 조건에 맞는 루틴을 추천받고, 카메라로 운동을 진행하며 다음 운동에 피드백을 반영하는 서비스입니다.
 
-LLM으로 맞춤 운동 커리큘럼과 운동 안내를 만들고, 카메라로 동작과 횟수를 확인하며, 운동 후 피드백을 다음 루틴에 반영하는 흐름을 기획하고 있습니다.
+- [실행 저장소](https://github.com/TungTungBall/tungtungball-dev) · [실행·검사 안내](docs/RUNBOOK.md)
+- 배포 URL: 미등록 — 현재 확인 기준은 로컬 실행입니다.
+- 데모 계정: Google OAuth 테스트 사용자 등록이 필요한 환경입니다. 공용 비밀번호를 게시하지 않습니다.
+- 최종 PPT: 제작 중 — 링크 자리
+- 최종 시연 영상: 제작 중 — 링크 자리
+![모바일 운동 완료 화면 — 격리 E2E 테스트 데이터](docs/assets/cycle-complete.png)
 
-기술 스택은 Next.js·TypeScript 프론트엔드와 Java·Spring Boot·Spring WebFlux 백엔드로 구성합니다. 포즈 인식은 브라우저의 MediaPipe, DB·인증은 Supabase를 사용하며, Gemini API 호출과 출력 검증은 백엔드가 담당합니다. 선택 이유와 별도 서버 배포의 확인 사항은 [기술 스택 문서](docs/STACK.md), 설치·실행 준비는 [초기화 계획](docs/SETUP-PLAN.md)을 참고합니다.
+실제 제품 화면을 격리 E2E에서 캡처했습니다. 테스트 계정·합성 관절·테스트 생성 응답을 사용한 화면입니다.
 
-## 팀
+## 핵심 흐름
 
-| 항목 | 내용 |
-| --- | --- |
-| 팀명 | tungtungball |
-| 도메인 | 개인 운동·건강관리 지원 서비스 |
-| 서비스명 | 헬스미스 |
-| 팀원 | 강태은, 양정우, 윤재준, 이형민, 정현태 |
+Google 로그인 → 8개 제한 부위와 목표 입력·저장 → 루틴 생성·서버 검증 → 사용자 확인 → 정면 카메라 운동 → 선택 설문 → 기록·다음 추천.
 
-제안서에 기재된 초기 역할은 다음과 같습니다. 스프린트별 역할 교대와 세부 담당은 [팀 구성과 역할](docs/team/roles.md)에 정리할 예정입니다.
+팔·다리·코어·어깨·가슴·목을 선택할 수 있고 한 번에 한 운동을 5단계 진행합니다. 추적이 끊기면 판정 불가로 표시하고 저장된 횟수와 단계를 유지합니다. 코드·격리 자동 검사와 실제 Google·Gemini·웹캠 성공 범위는 [검증 기록](docs/performance/verification.md)에서 구분합니다.
 
-| 역할 | 담당 |
-| --- | --- |
-| 팀 리더 (프로덕트 오너 겸) | 강태은 |
-| 테크 리드 | 이형민 |
-| 개발자 1 | 정현태 |
-| 개발자 2 | 윤재준 |
-| 테스트 담당 | 양정우 |
+## 팀과 발표
 
-2026-11-03 현재 PM은 이형민(somonox)입니다. 이번 작업의 역할별 책임과 확인된 담당자는 [팀 구성과 역할](docs/team/roles.md#현재-확인된-역할)에 기록합니다. 위 표는 제안서의 초기 역할입니다.
+강태은·양정우·윤재준·이형민·정현태. 역할 이력은 [roles.md](docs/team/roles.md)에 있습니다. 최종 발표자는 정현태이며 화면 조작·시연 설명·질문 기록 담당은 미정입니다. [발표 준비표](docs/demo/final-readiness.md)에 제출과 리허설 항목을 모았습니다.
 
-## 서비스 흐름과 데모 범위
+<details>
+<summary>로컬 개발·검사</summary>
 
-운동 목적·강도·부위 우선순위 입력 → 맞춤 커리큘럼 생성 및 사용자 확인 → 단계별 운동 게임 → 운동 후 설문 → 피드백을 반영한 다음 커리큘럼 생성
+코드는 별도 실행 저장소를 clone합니다. Node 24.20.0·pnpm 11.25.0·JDK 21을 사용합니다. 프론트 폴더에서 pnpm install --frozen-lockfile 후 pnpm dev, 백엔드 폴더에서 ./gradlew bootRun을 실행합니다. 실제 연결에는 별도 환경 설정이 필요합니다. 새 폴더 설치부터 DB·worker·검사·문제 해결까지 [RUNBOOK](docs/RUNBOOK.md)을 따릅니다.
 
-첫 데모는 [핵심 사용자 흐름](docs/requirements/user-flows.md)의 사전조사부터 게임 완료까지이며, 초안 반려는 별도 필수 예외로 확인합니다. [8주 MVP 범위](docs/decisions/mvp-scope.md)는 필수 스토리와 설문·다음 루틴, 중단·재개·포기, 피드백 요약, 운동 기록·자기 관리를 포함하고 단계 실패(US-06)는 제외합니다. 규칙의 채택·미확정 상태는 [백로그](docs/requirements/backlog.md)에서 확인합니다.
-
-2026-10-19 [클라이언트 미팅](docs/interview/client-meeting-1.md)에서 받은 피드백은 모두 채택했습니다. 아래 내용은 기획상 결정이며, 구현 완료를 뜻하지 않습니다.
-
-| 항목 | 결정 내용 |
-| --- | --- |
-| 운동 목적 | 체력·감량·근력·자세·자유입력의 총 5가지. 자유입력에는 LLM 활용 |
-| 운동 강도·부위 | 강도 1~10 입력, 운동 부위 우선순위 설정 |
-| 지원 운동 | 맨몸운동 약 3종. 데이터세트 확인 후 구체적인 종류 확정 |
-| 동작 인식 | 선택한 운동의 MediaPipe 인식 정확도 향상에 집중 |
-| 운동 단계 | 횟수·속도 조합으로 여러 단계 구성 |
-| 운동 후 설문 | 통증 부위·난이도·재미의 3문항 |
-| 다음 루틴 | 통증 부위 → 난이도 → 재미 순으로 중요하게 반영하고 LLM으로 후속 운동 구성 |
-
-제안서에서는 운동별로 어느 근육의 움직임과 감각에 집중할지 설명하는 안내도 계획했습니다. 식단·체중 관리, 웨어러블 연동, 의료·재활 목적 운동 처방은 제안 범위에서 제외했습니다.
-
-## 세부 주제 필수 조건
-
-| 조건 | 현재 기획 | 자세히 |
-| --- | --- | --- |
-| LLM이 서비스 기능 안에서 쓰인다 | 운동 커리큘럼 초안과 운동 안내 생성, 설문 피드백을 반영한 다음 루틴 구성. 사용자가 초안을 확인하고 시작 여부 결정 | [제안서](docs/proposal/%E1%84%91%E1%85%B3%E1%84%85%E1%85%A9%E1%84%8C%E1%85%A6%E1%86%A8%E1%84%90%E1%85%B3%E1%84%8C%E1%85%A6%E1%84%8B%E1%85%A1%E1%86%AB%E1%84%89%E1%85%A5.docx) Ⅳ-13, [미팅 기록](docs/interview/client-meeting-1.md) |
-| 핵심 대상에 상태 전이가 있다 | 현재 첫 데모는 시작 전 → 채굴 → 쪼개기 → 세척 → 가공 → 연마 → 게임 완료. 초안 반려는 필수 예외다. 중단·재개·포기는 8주 MVP에 포함하며 스토리 작성이 남았다. 단계 실패(US-06)는 이번 MVP에서 제외했다 | [사용자 흐름](docs/requirements/user-flows.md), [제안서와의 차이](docs/decisions/mvp-scope.md#제안서v1와-다른-점) |
-
-## 설치와 실행
-
-설계·요구사항은 이 저장소에서, 애플리케이션은 [실행 저장소](https://github.com/TungTungBall/tungtungball-dev)에서 관리합니다.
-코드를 이 문서 저장소로 옮기거나 여기서 프론트엔드 명령을 실행하지 않습니다.
-
-| 실행 위치 (실행 저장소 기준) | 기본 명령 | 안내 |
-| --- | --- | --- |
-| `healthmith-frontend/` | `pnpm dev` / `pnpm test:unit` | [설치·실행·E2E 방법](https://github.com/TungTungBall/tungtungball-dev/blob/main/healthmith-frontend/README.md) |
-| `healthmith-backend/` | `./gradlew bootRun` / `./gradlew test` | [JDK 21·health 스모크 방법](https://github.com/TungTungBall/tungtungball-dev/blob/main/healthmith-backend/README.md) |
-
-실제 버전·명령·검증 환경은 [초기화 계획](docs/SETUP-PLAN.md)에 정리했습니다.
-[Claude 팀 지침](CLAUDE.md)과 [역할별 규칙](.claude/rules/)은 전원 검토 전 수정안입니다.
+</details>
 
 ## 문서 지도
 
-상태는 저장소에 작성된 내용을 기준으로 표시했습니다. 작성됨은 구현·검증 완료를 뜻하지 않습니다. `2-1`은 이전 차시의 요구사항 정리, `2-2`는 이번 차시의 PRD·초기화·Claude 지침입니다. 팀 확인과 원래 조사·설계 양식의 보완은 각 문서의 상태를 따릅니다.
-
-| 단계 | 문서 | 내용 | 상태 |
-| --- | --- | --- | --- |
-| 0 | [팀 구성과 역할](docs/team/roles.md) | 현재 5명·GitHub 계정·단계별 책임·인계 기준 | PM 답변·일지 PR로 현재 역할 반영 — 진행 중인 PR 인계 확인 필요 |
-| 0 | [도메인 조사 규칙](docs/domain/README.md) | 조사 관점, 태그와 파일 규칙 | 참고 안내 |
-| 1 | [도메인 첫인상과 용어](docs/domain/01-first-look-glossary.md) | 용어 사전, 검색어 | 양식 |
-| 2 | [사람·현재 흐름·벤치마크](docs/domain/02-people-flow-benchmark.md) | 이해관계자, 현재 흐름, 데이터, 기존 서비스, 논문 | 양식 |
-| 3 | [규칙·상태 전이·LLM](docs/domain/03-rules-states-llm.md) | 규칙과 예외, 상태 흐름, LLM 활용 | 양식 |
-| - | [논문·자료 근거 카드](docs/domain/cards/) | 자료별 근거와 직접 확인 기록 | 템플릿만 있음 |
-| - | [AI 확인 기록](docs/domain/ai-check-log.md) | AI 제안과 근거, 채택·보류 기록 | 작성됨 — 확인·보류 구분 |
-| 4 | [문제 후보 평가와 주제 확정](docs/decisions/topic-selection.md) | 후보 비교, 문제 정의, 결정 기록 | 양식 |
-| 5 | [MVP 가설과 미팅 준비](docs/interview/mvp-assumptions-questions.md) | 기능, 가정·위험, 질문지 | 양식 |
-| - | [클라이언트 미팅 1 기록](docs/interview/client-meeting-1.md) | 2026-10-19 피드백, 채택 결정, 가정과 후속 질문 | 작성됨 |
-| 6 | [프로젝트 제안서](docs/proposal/%E1%84%91%E1%85%B3%E1%84%85%E1%85%A9%E1%84%8C%E1%85%A6%E1%86%A8%E1%84%90%E1%85%B3%E1%84%8C%E1%85%A6%E1%84%8B%E1%85%A1%E1%86%AB%E1%84%89%E1%85%A5.docx) | 서비스 개요, 기능, 상태 흐름, 추진 계획 | 작성됨 — 미팅 피드백 반영 |
-| 6 | [제안서 작성 안내](docs/proposal/README.md) | 제안서 구성, 검토·제출 절차 | 참고 안내 |
-| 2-1 | [핵심 사용자 흐름](docs/requirements/user-flows.md) | 첫 데모 정상 흐름 1개와 상태 7개 | 작성됨 |
-| 2-1 | [백로그](docs/requirements/backlog.md) | 스토리 10개, 인수 조건, 채택·미확정 규칙 | 작성됨 — 난이도·재미 반영과 인식 기준 미확정 |
-| 2-1 | [MVP 범위](docs/decisions/mvp-scope.md) | 8주 포함·제외, 첫 데모, 제안서(v1) 차이와 합류 확인 | 작성됨 — US-08~10은 첫 데모 이후 구현 |
-| 2-1 | [완료 기준](docs/team/definition-of-done.md) | 인수 조건·실제 검증·승인·병합의 구분 | 활동 3 검토안 |
-| 2-1 | [팀 작업 규칙](docs/team/working-agreement.md) | 브랜치·이슈·PR·최신 커밋 승인·병합 | 작성됨 — 공통 완료 기준 연결 |
-| 2-1 | [스토리 이슈 양식](.github/ISSUE_TEMPLATE/user-story.md), [버그 이슈 양식](.github/ISSUE_TEMPLATE/bug.md) | 작업 시작 조건과 조건별 입력·기대·실제 결과 | 작성됨 |
-| 2-1 | [기술 스택 준비표](docs/decisions/stack-inputs.md) | 개인 경험 5행, 서비스 조건·제약·확인 질문 | 작성됨 — 개발 기간·설치·외부 서비스 미정 |
-| 참고 | [기술 스택 문서](docs/STACK.md) | Next.js 프론트엔드·Spring WebFlux 백엔드 구성과 선택 이유 | 2026-10-27 변경 — 버전·무료 서버 호스팅 확인 필요 |
-| 2-2 | [PRD](docs/PRD.md) | 제품 범위·기술 결정·기존 요구사항 연결 | v1.0 PM 진행 기준 — 후속 미정·구현 상태 별도 |
-| 2-2 | [초기화 계획·실행 확인](docs/SETUP-PLAN.md) | 실행 저장소·버전·명령·검증 결과·개인별 기록 | 기본 실행 5/5 완료 — 4명은 11월 3일 PM 전달 반영 |
-| 2-2 | [Claude 팀 지침](CLAUDE.md) | 저장소 구분·실행 방법·공통 작업 경계·3주차 팀 규칙 | 11-05 갱신·실행 저장소와 동기화 — 새 기능 명령은 5명 실행 후 |
-| 2-2 | [역할별 규칙](.claude/rules/) | 공유 기반·서버·화면·테스트·문서 규칙 5개 | 수정안 — 두 저장소에 같은 내용 배치 |
-| 3-1 | [PRD 검토 기록](docs/decisions/prd-review.md) | 문서 대조 결과·v1.0 반영·미결정과 후속 담당 | 갱신됨 — 실제 기능·외부 연동 검증 전 |
-| 3-1 | [PRD 검토 에이전트](.claude/agents/prd-reviewer.md) | F·US 연결·원문 중복·미정·범위·스택 대조 | 배포본 복구 — 읽기 전용, CLI 실행 전 |
-| 3-1 | [데이터 구조](docs/DATA-MODEL.md) | US-01 모델·PostgreSQL 저장·권한 설계·가상 시드 | 11-05 SQL·API와 대조 갱신, `기타` 미제공 결정 — 실제 DB 검증 전 |
-| 3-1 | [API 약속](docs/API.md) | US-01 입력 검사·저장·prepared 표시 계약 | 보완 PR #36 병합 — 서버·화면 구현 대조 필요 |
-| 3-1 | [디자인 방향](docs/DESIGN.md) | 모바일 V2 토큰·화면 목록·상태 표시안 | PR #31 병합 — 팀 채택·구현 검증 전 |
-| 3-1 | [첫 기능](docs/decisions/first-feature.md), [PM 확인표](docs/decisions/first-feature.md#5-pm이-구현-전에-확인할-것) | US-01 범위·정책·원문 조건, 검토 항목·착수 순서·PR 확인 | PM 진행 기준·실행 이슈 등록 — 실제 새 기능 전 |
-| 3-1 | [네 역할 모의 검토](docs/decisions/us01-role-review.md) | 테크 리드·서버·화면·테스트 관점 검토와 실제 기존 검사 | 모의 검토 작성됨 — 실제 팀원 승인과 구분 |
-| 3-1 | [US-01 구현 계획](docs/decisions/us01-implementation-plan.md) | 역할별 병렬 준비·테스트 인증·API·세션·화면·검사·마무리 6단계 | JWT·SQL·JWT smoke 병합 반영 — 기능 통합 전 |
-| 3-1 | [US-01 테스트 시나리오](docs/decisions/us01-test-scenarios.md) | 테스트 담당 시나리오 12개·Windows API 테스트 18개 RED 기록 | PR #45 병합 — mockJwt() 교체·구현 후 재실행 필요 |
-| 3-1 | [MCP 검토·기록](docs/decisions/mcp-use.md) | 이번 첫 기능의 추가 MCP 미사용 이유와 개인별 자료 상태 | 이번 US-01 진행안에서 추가 연결 없음 |
-| 3-1 | [PM 오늘 결과 취합](docs/decisions/first-feature.md#6-pm의-오늘-결과-취합) | 실행 이슈·문서 정리·기본 실행 결과와 새 기능 미실행 구분 | 기본 실행 5/5 완료 — 새 사전조사 기능 검증 전 |
-| 3-1 | [CODE-STYLE](docs/CODE-STYLE.md) | 팀 코딩 스타일·확인 명령·담당 폴더 | 한시 예외 종료(11-05) |
-| 3-1 | [첫 기능 실행·오류 주입 기록](docs/decisions/first-feature.md#3-실행-확인-각자의-실제-기록) | 새 기능 통합 실행, 일부러 틀린 구현 시험 10건, 못 끝낸 작업 | 통합 1회(Linux) 기록 — 5명 Mac 실행 전 |
-| 매일 | [이형민 2026-11-03 기록](logs/daily/2026-11-03-이형민.md) | 기본 실행 취합·PRD v1.0·역할·에이전트·6단계 계획 | 작성됨 — 확인 근거·미완료 구분 |
-| 매일 | [이형민 2026-11-02 기록](logs/daily/2026-11-02-이형민.md) | PM의 PRD 검토·첫 기능 결정·계약 초안·확인 기록 | 작성됨 — 담당자 검토 대기 |
-| 매일 | [이형민 2026-10-27 기록](logs/daily/2026-10-27-이형민.md) | 초기화·스모크·지침·개인 판단 기록 | 작성됨 |
-| 매일 | [양정우 2026-10-26 기록](logs/daily/2026-10-26-양정우.md) | 이번 작업 근거와 확인할 내용 | 작업 근거 초안 — 본인 회고 확인 필요 |
-| 매일 | [강태은 2026-10-26 기록](logs/daily/2026-10-26-강태은.md) | 오늘 작업 기록 | 작성됨 |
-| 매일 | [정현태 2026-10-26 기록](logs/daily/2026-10-26-정현태.md) | 유저플로우 검토, 활동 1~3 진행과 상호 검토 | 작성됨 |
-
-## 다음 정리할 내용
-
-- 데이터세트를 검토하고 데모 운동 약 3종 확정
-- 강도 1~10과 횟수·속도 조합의 연결 기준 정의
-- 운동 부위 우선순위와 설문 응답을 루틴에 반영하는 규칙 정의
-- MediaPipe 인식 정확도의 측정 방법과 목표 기준 확인
-- 난이도·재미를 다음 루틴에 반영하는 규칙 결정
-- 개발 기간·설치 권한·외부 서비스 제약과 기존 STACK.md 안의 관계 확인
-- 팀 합류·구두 설명·개인 회고와 최신 커밋 승인·병합·전원 pull 수행
-- 제안서에 반영한 미팅 결정을 관련 기획 문서에도 옮기고, 역할·조사·근거 기록 보완
+| 내용 | 문서 |
+| --- | --- |
+| 제품·변경 범위 | [PRD](docs/PRD.md), [제안서 v2 변경](docs/proposal/proposal-v2.md), [백로그](docs/requirements/backlog.md) |
+| 기술·계약 | [STACK](docs/STACK.md), [API](docs/API.md), [DATA-MODEL](docs/DATA-MODEL.md), [DESIGN](docs/DESIGN.md), [CODE-STYLE](docs/CODE-STYLE.md) |
+| 실행·검증 | [RUNBOOK](docs/RUNBOOK.md), [검증 근거](docs/performance/verification.md), [초기화 이력](docs/SETUP-PLAN.md) |
+| 발표·회고 | [준비표](docs/demo/final-readiness.md), [팀 기록](docs/retro/team-retro.md), [이형민 회고](logs/final-이형민.md) |
+| 클라이언트 | [첫 미팅](docs/interview/client-meeting-1.md), [후속 피드백](docs/interview/client-meeting-2.md) |
+| 협업·AI | [작업 규칙](docs/team/working-agreement.md), [AI 확인 기록](docs/domain/ai-check-log.md), [권한](docs/decisions/permissions.md), [MCP](docs/decisions/mcp-use.md), [일지](logs/daily/) |
 
 ## 작업 규칙
 
-세부 절차는 [팀 작업 규칙](docs/team/working-agreement.md)과 [완료 기준](docs/team/definition-of-done.md)을 함께 따릅니다.
-
-- 첫 커밋 이후에는 main에 바로 커밋하지 않습니다. 모든 변경은 브랜치를 만들고 PR로 올린 뒤, 팀원 1명 이상이 승인하면 병합합니다.
-- 표가 있는 단계 파일은 블록마다 정리 담당 1명이 수정합니다. 다른 팀원은 근거 카드를 작성하거나 PR에 의견을 남깁니다.
-- 근거 카드와 개인 회고는 사람마다 파일을 나누어 작성합니다.
-- 조사 내용은 [도메인 조사 규칙](docs/domain/README.md)에 따라 `[사실]`·`[추정]`·`[가정]`을 구분합니다.
-- 제안서 제출 PR은 [제안서 작성 안내](docs/proposal/README.md)에 따라 팀원 5명 모두 승인한 뒤 병합합니다.
+main 직접 커밋 대신 이슈·브랜치·PR을 사용하고 최신 커밋에 팀원 승인을 받습니다. 실행하지 않은 검사·개인 회고·팀 합의를 만들어 적지 않습니다. 초기 문서는 당시 기록을 보존하며 현재 구현 차이는 제안서 v2와 검증 기록에서 확인합니다.
